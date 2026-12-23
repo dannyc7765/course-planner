@@ -1,0 +1,21 @@
+{"code":"REES","name":"Russian, Eurasian & East Asian","courses":[
+{"id":"0091231","number":"190","title":"Fresh Sem: Rees","credits":[3,3],"ger":"First Year Seminar(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0233711","number":"200","title":"Introduction to Russian Area Studies","credits":[3,3],"ger":"Social Sciences(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0091222","number":"200W","title":"Intro to Russian Area Studies","credits":[4,4],"ger":"Social Sciences with CW(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0273201","number":"274","title":"Eastern European Cinema","credits":[3,3],"ger":"Humanities and Arts(*)","offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0273211","number":"274W","title":"Eastern European Cinema","credits":[4,4],"ger":"Humanities & Arts with CW(*)","offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0256101","number":"285","title":"Special Topics in Russian","credits":[1,4],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0256111","number":"285W","title":"Special Topics in Russian","credits":[1,5],"ger":"Continuing Comm.& Writing(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0068292","number":"335","title":"Ukraine: History on the Edge","credits":[3,3],"ger":null,"offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0273302","number":"335W","title":"Ukraine: History on the Edge","credits":[4,4],"ger":"Continuing Comm.& Writing(*)","offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0240121","number":"375","title":"Special Topics","credits":[1,4],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0091251","number":"375W","title":"Special Topics","credits":[1,5],"ger":"Continuing Comm.& Writing(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0267621","number":"397R","title":"Directed Study","credits":[1,4],"ger":null,"offered":["Irregular"],"consent":true,"prerequisite":false},
+{"id":"0254882","number":"421W","title":"The Soviet Gulag","credits":[4,4],"ger":"Continuing Comm.& Writing(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0254902","number":"423W","title":"Islam in Russia","credits":[4,4],"ger":"Continuing Comm.& Writing(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0244051","number":"495A","title":"Honors Program in REES","credits":[3,3],"ger":"Experience and Application(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0244061","number":"495BW","title":"Honors Program in REES","credits":[4,4],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0091311","number":"497R","title":"Directed Research","credits":[1,4],"ger":"Experience and Application(*)","offered":["Fall","Spring"],"consent":true,"prerequisite":false},
+{"id":"0267611","number":"498R","title":"Directed Reading","credits":[1,4],"ger":null,"offered":["Irregular"],"consent":true,"prerequisite":false},
+{"id":"0200241","number":"499R","title":"Independent Research","credits":[1,4],"ger":"Experience and Application(*)","offered":["Irregular"],"consent":true,"prerequisite":false}
+]}

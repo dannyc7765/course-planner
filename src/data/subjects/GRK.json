@@ -1,0 +1,19 @@
+{"code":"GRK","name":"Classics","courses":[
+{"id":"0061141","number":"101","title":"Elementary Greek I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0061161","number":"102","title":"Elementary Greek II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0061181","number":"201","title":"Intermediate Greek: Prose","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0061191","number":"202","title":"Intermediate Greek: Poetry","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0061341","number":"290R","title":"Supervised Reading","credits":[1,4],"ger":null,"offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0061382","number":"311","title":"Philosophy","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0061391","number":"312","title":"Tragedy","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0061401","number":"313","title":"Historians","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0061411","number":"314","title":"Epic","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0061421","number":"315","title":"Oratory & Rhetoric","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0061432","number":"316","title":"Comedy","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0073952","number":"317","title":"Lyric Poetry","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0239531","number":"370","title":"Spec Topics: Greek Literature","credits":[1,4],"ger":null,"offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0061451","number":"398R","title":"Supervised Reading","credits":[1,4],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0235111","number":"495A","title":"Honors","credits":[4,4],"ger":"Experience and Application(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0061562","number":"495BW","title":"Honors","credits":[1,8],"ger":"Continuing Comm.& Writing(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0061571","number":"498R","title":"Supervised Reading","credits":[1,4],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false}
+]}

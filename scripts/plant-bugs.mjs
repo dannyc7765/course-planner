@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 
-const P = 'src/lib/planner.ts', R = 'src/lib/rule.ts', S = 'src/lib/share.ts', D = 'src/data/courses.json', I = 'src/lib/report.ts';
+const P = 'src/lib/planner.ts', R = 'src/lib/rule.ts', S = 'src/lib/share.ts', D = 'src/data/courses.json', I = 'src/lib/report.ts', E = 'src/lib/explore.ts', N = 'scripts/lib/courses.mjs', L = 'scripts/lib/polite.mjs';
 const BUGS = [
   ['AND is treated as OR when unlocking', P, "'all' in rule ? rule.all.every((r) => satisfied", "'all' in rule ? rule.all.some((r) => satisfied"],
   ['Missing list keeps finished courses', P, '.map((r) => missing(r, done)).filter((r) => r !== null)', '.filter((r) => r !== null)'],
@@ -20,12 +20,16 @@ const BUGS = [
   ['Unlock search hides the other courses needed', P, 'also: missing(courseOf(c).rule, new Set([code]))', 'also: null'],
   ['Further steps repeat courses already shown', P, 'next.forEach((c) => seen.add(c));', 'next.slice(1).forEach((c) => seen.add(c));'],
   ['Report link sends the course title instead of our rule', I, "c.rule ? sayRule(c.rule) : 'None listed'", "c.rule ? c.title : 'None listed'"],
+  ['The credits filter ignores the upper end of a range', E, 'e.credits[0] <= Number(f.credits) && Number(f.credits) <= e.credits[1]', 'e.credits[0] === Number(f.credits)'],
+  ['Courses outside CS and Math claim a known rule', E, "Boolean(c && c.kind !== 'other')", 'Boolean(c) || !c'],
+  ['A changed prerequisite outside CS is published without review', N, 'a.get(id).prerequisite !== b.get(id).prerequisite || ', ''],
+  ['Emory’s sites are read without approval', L, '!fake && approval && ', 'false && '],
   ['One prerequisite is wrong in the data (CS 442 needs CS 325)', D, null, (json) => { const d = JSON.parse(json); d.courses.find((c) => c.code === 'CS 442').rule = { course: 'CS 325' }; return JSON.stringify(d); }],
 ];
 
 const ROOT = '.mutants';
-const run = (cwd, file) => new Promise((resolve) => {
-  const p = spawn(process.execPath, ['../../node_modules/vitest/vitest.mjs', 'run', file], { cwd, env: { ...process.env, HISTORIES: '2000', CI: '1' } });
+const run = (cwd, ...files) => new Promise((resolve) => {
+  const p = spawn(process.execPath, ['../../node_modules/vitest/vitest.mjs', 'run', ...files], { cwd, env: { ...process.env, HISTORIES: '2000', CI: '1' } });
   let out = '';
   p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));
   p.on('close', (code) => resolve({ failed: code !== 0, ran: /Tests\s+.*\d+ (failed|passed)/.test(out), out }));
@@ -33,9 +37,9 @@ const run = (cwd, file) => new Promise((resolve) => {
 async function test(name, edit) {
   const dir = `${ROOT}/${name}`;
   await mkdir(dir, { recursive: true });
-  await Promise.all(['src/lib', 'src/data', 'tests/planner.test.ts', 'tests/bruteforce.test.ts', 'vitest.config.ts', 'tsconfig.json', 'package.json'].map((f) => cp(f, `${dir}/${f}`, { recursive: true })));
+  await Promise.all(['src/lib', 'src/data', 'scripts/lib', 'tests', 'vitest.config.ts', 'tsconfig.json', 'package.json'].map((f) => cp(f, `${dir}/${f}`, { recursive: true })));
   if (edit) await edit(dir);
-  const [unit, brute] = await Promise.all([run(dir, 'tests/planner.test.ts'), run(dir, 'tests/bruteforce.test.ts')]);
+  const [unit, brute] = await Promise.all([run(dir, 'tests/planner.test.ts', 'tests/explore.test.ts', 'tests/data.test.ts'), run(dir, 'tests/bruteforce.test.ts')]);
   // A suite that could not even start must not be mistaken for a caught bug.
   if (!unit.ran || !brute.ran) throw new Error(`${name}: the tests did not run\n${unit.out}\n${brute.out}`);
   return { unit: unit.failed, brute: brute.failed };

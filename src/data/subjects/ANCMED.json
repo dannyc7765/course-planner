@@ -1,0 +1,13 @@
+{"code":"ANCMED","name":"Ancient Mediterranean Studies","courses":[
+{"id":"0047031","number":"101","title":"Introduction to Ancient Mediterranean Societies","credits":[3,3],"ger":"Humanities and Arts(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0242041","number":"190","title":"Freshmen Seminar","credits":[3,3],"ger":"First Year Seminar(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0047061","number":"201R","title":"Mediterranean Archaeology","credits":[3,3],"ger":"Humanities and Arts(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0047071","number":"202R","title":"Literature & Traditions","credits":[3,3],"ger":"Humanities and Arts(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0038713","number":"204","title":"Introduction To Archaeology","credits":[3,3],"ger":"Social Sciences(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0273522","number":"241","title":"Archaeology of Mesopotamia","credits":[3,3],"ger":null,"offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0273532","number":"241W","title":"Archaeology of Mesopotamia","credits":[4,4],"ger":"Continuing Comm.& Writing(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0216311","number":"495A","title":"Honors Independent Writing","credits":[4,4],"ger":"Experience and Application(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0216321","number":"495BW","title":"Honors Independent Writing","credits":[1,8],"ger":"Continuing Comm.& Writing(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0216331","number":"498R","title":"Independent Writing","credits":[1,4],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0254401","number":"498RW","title":"Independent Writing","credits":[1,5],"ger":"Continuing Comm.& Writing(*)","offered":[],"consent":false,"prerequisite":false}
+]}

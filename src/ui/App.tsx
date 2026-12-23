@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { atlasChecked, atlasLink, catalogChecked, courseOf, courses, openTerms, terms, type Course, type Kind, type Term } from '../lib/catalog';
+import { atlasChecked, atlasLink, catalogChecked, catalogSince, courseOf, courses, openTerms, terms, type Course, type Kind, type Term } from '../lib/catalog';
 import { count, counting, excluded } from '../lib/count';
 import { counterpart, draftPlan, missing, opens as namedIn, sayCode, sayRule, shortestPath, stateOf, unlockedBy, withCounterparts, type Degree, type Plan } from '../lib/planner';
 import type { Rule } from '../lib/rule';
@@ -8,7 +8,7 @@ import { decode, encode } from '../lib/share';
 import { credits, findCourses, ReportLink, RuleTree, SourceLinks } from './bits';
 import { Board, Mark, STATE_WORDS } from './Board';
 import { Planner } from './Planner';
-import { Unlock } from './Unlock';
+import { Explore } from './Explore';
 
 const LISTED = courses.filter((c) => c.listed);
 const TARGETS = LISTED.filter((c) => c.kind === 'cs' || c.kind === 'math');
@@ -73,8 +73,8 @@ export function App() {
       <header className="top">
         <div>
           <h1>Switchboard</h1>
-          <p>Unofficial Emory CS course planner. Not run or endorsed by Emory University.</p>
-          <p className="checked">Last checked {day(catalogChecked < atlasChecked ? catalogChecked : atlasChecked)}{catalogChecked !== atlasChecked && ` (catalog ${day(catalogChecked)})`}</p>
+          <p>Unofficial course finder for Emory College, with a planner for CS students. Not run or endorsed by Emory University.</p>
+          <p className="checked">Course facts read {day(catalogSince)}. CS and Math prerequisites read {day(atlasChecked)}.</p>
         </div>
         <div className="actions no-print">
           <button type="button" onClick={share}>{copied ? 'Link copied' : 'Copy share link'}</button>
@@ -84,7 +84,8 @@ export function App() {
       </header>
 
       <main>
-        <Unlock done={done} />
+        <Explore done={done} />
+        <div className="cs-band"><h2>CS planner</h2><p>For the Computer Science BA and BS: CS courses, plus the Math that CS students take.</p></div>
         <section className="console" aria-labelledby="map-title">
           <Picker done={done} onToggle={toggle} onClear={() => { setDone(new Set()); setSaid('Cleared all completed courses.'); }} />
           <div className="panel no-print">
@@ -104,7 +105,7 @@ export function App() {
 
         <section id="next" tabIndex={-1} aria-labelledby="next-title" className="split">
           <div>
-            <h2 id="next-title">You can take next <span className="count">{ready.length}</span></h2>
+            <h2 id="next-title">CS and Math you can take next <span className="count">{ready.length}</span></h2>
             <div className="semester no-print">
               <label className="field">Semester
                 <select value={termName} onChange={(e) => setTermName(e.target.value)}>
@@ -120,7 +121,7 @@ export function App() {
             <p className="note">You meet the listed prerequisites for these. “Listed for” means Atlas showed the course for that semester on {day(atlasChecked)}. Sections and seats change, so check Atlas before you plan around one.</p>
           </div>
           <div>
-            <h2>Locked <span className="count">{locked.length}</span></h2>
+            <h2>Locked in CS <span className="count">{locked.length}</span></h2>
             <ul className="rows">
               {locked.filter((o) => o.c.kind === 'cs').map(({ c }) => <Row key={c.code} c={c} state="locked" onToggle={toggle}><Gap rule={missing(c.rule, done)!} /></Row>)}
             </ul>
@@ -140,7 +141,7 @@ export function App() {
         </section>
 
         <section id="path" aria-labelledby="path-title" className={target ? '' : 'no-print'}>
-          <h2 id="path-title">Shortest path to a course</h2>
+          <h2 id="path-title">Shortest path to a CS or Math course</h2>
           <label className="field no-print">Target course
             <select value={target ?? ''} onChange={(e) => setTarget(e.target.value || null)}>
               <option value="">Choose a course</option>
@@ -193,7 +194,7 @@ function Picker({ done, onToggle, onClear }: { done: ReadonlySet<string>; onTogg
       <div className="picker-head"><h2>Completed <span className="count">{done.size}</span></h2>{done.size > 0 && <button type="button" className="quiet no-print" onClick={onClear}>Clear</button>}</div>
       <p className="print-only">{done.size ? byList([...done].sort()) : 'None marked.'}</p>
       <div className="no-print">
-        <input type="search" aria-label="Search courses" placeholder="Search by number or title" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" aria-label="Search completed courses" placeholder="CS or Math course" value={query} onChange={(e) => setQuery(e.target.value)} />
         <div className="picker-list" tabIndex={0} role="group" aria-label="Courses">
           {GROUPS.map(([kind, title]) => {
             const items = shown.filter((c) => c.kind === kind);
@@ -248,12 +249,13 @@ function Sources() {
   return (
     <section className="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Where this comes from</h2>
-      <p>Prerequisites come from the public <a href="https://atlas.emory.edu/">Course Atlas</a> and <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>, covering {terms.at(-1)!.name} to {terms[0]!.name}. Where a rule is missing or unclear, the course says “check with your advisor”.</p>
-      <p><b>Last checked:</b> catalog {day(catalogChecked)}, Atlas {day(atlasChecked)}. Titles, credits, usual semesters and prerequisite rule numbers are compared with the catalog every night. If anything important changes, the site keeps the old data until a person has reviewed it.</p>
+      <p>Titles, credits, GERs, usual semesters and consent come from the <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>. Outside CS and Math, this site knows only whether a course has a prerequisite, and sends you to Atlas for the rule.</p>
+      <p>CS and Math prerequisites come from the public <a href="https://atlas.emory.edu/">Course Atlas</a> and <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>, covering {terms.at(-1)!.name} to {terms[0]!.name}. Where a rule is missing or unclear, the course says “check with your advisor”.</p>
+      <p><b>Last read:</b> CS and Math catalog pages {day(catalogChecked)}, every other catalog page {day(catalogSince)}, Atlas {day(atlasChecked)}. <b>Nothing here updates automatically right now.</b> Both Emory sites ask automated readers for a browser check, so this project has stopped reading them until Emory approves. Use the source links for current facts.</p>
       <p>The <a href="https://computerscience.emory.edu/undergraduate/faqs.html">CS department FAQ</a> says a prerequisite must be finished before the next course starts, not taken alongside it, and that an S grade satisfies a prerequisite. Courses that count toward the degree still need a letter grade.</p>
       <p>Your courses stay in this page’s address and are never sent to a server. The site sets no cookies.{counting && ' It counts page visits and plans created, without your courses or anything that identifies you.'}{counting && excluded && ' This browser is not counted.'} Always confirm your plan with your advisor and Degree Tracker.</p>
       <details className="no-print">
-        <summary>All prerequisites and sources</summary>
+        <summary>All CS and Math prerequisites and sources</summary>
         <div className="table" tabIndex={0} role="region" aria-label="All prerequisites and sources">
           <table>
             <thead><tr><th>Course</th><th>Prerequisites</th><th>Source</th></tr></thead>

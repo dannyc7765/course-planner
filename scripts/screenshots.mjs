@@ -16,11 +16,14 @@ async function shot(name, { width = 1440, height = 900, dark = false, hash = '',
   await page.close();
 }
 const draft = async (p) => { await p.getByRole('button', { name: 'Draft my plan' }).click(); await p.locator('#plan').scrollIntoViewIfNeeded(); };
-const find = async (p) => { const box = p.getByRole('searchbox', { name: 'Find a course' }); await box.fill('CS 253'); await box.press('Enter'); };
+const find = async (p, text = 'CS 253') => { const box = p.getByRole('searchbox', { name: 'Find a course' }); await box.fill(text); await p.locator('.found button').first().waitFor(); await box.press('Enter'); await p.locator('.facts dl').first().waitFor(); };
+const list = async (p) => { await p.getByRole('searchbox', { name: 'Find a course' }).fill('film'); await p.locator('.found button').first().waitFor(); };
+const PHONE = { width: 390, height: 844 };
 await Promise.all([
   shot('board-light', { hash: MID, act: (p) => p.getByRole('button', { name: /^CS 350,/ }).click() }),
   shot('board-dark', { hash: 'done=CS-170.CS-171.MATH-111.CS-253', dark: true }),
-  shot('empty', {}),
+  shot('empty', {}), shot('empty-phone', PHONE), shot('search', { act: list }), shot('search-phone', { ...PHONE, act: list }),
+  shot('course', { act: (p) => find(p, 'CHEM 202') }), shot('course-phone', { ...PHONE, act: async (p) => { await find(p, 'CHEM 202'); await p.locator('.links').evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' })); } }),
   shot('unlock', { hash: MID, act: find }), shot('unlock-phone', { width: 390, height: 844, hash: MID, act: find }),
   shot('semester', { hash: MID, act: async (p) => { await p.locator('#next').evaluate((e) => e.scrollIntoView({ behavior: 'instant' })); } }),
   shot('lists', { hash: MID, clip: '#next' }),

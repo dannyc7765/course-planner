@@ -17,8 +17,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
+    # Off until Emory approves: on 2026-12-23 the catalog asked this check for a browser check. See PROGRESS.md.
+    if: vars.CATALOG_ACCESS == 'permitted'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75 # about 560 pages, one at a time
     outputs:
       decision: ${{ steps.check.outputs.decision }}
     steps:
@@ -30,6 +32,7 @@ jobs:
         env:
           ACCEPT: ${{ inputs.accept }}
           ATLAS_ACCESS: ${{ vars.ATLAS_ACCESS }}
+          CATALOG_ACCESS: ${{ vars.CATALOG_ACCESS }}
       - uses: actions/upload-artifact@v4
         with: { name: course-data, path: src/data, retention-days: 14 }
       - uses: actions/upload-artifact@v4
@@ -62,12 +65,20 @@ jobs:
           cd repo
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          cp ../new/courses.json src/data/courses.json
-          if ! git diff --quiet -- src/data/courses.json; then
+          rm -rf src/data/subjects && cp -r ../new/courses.json ../new/index.json ../new/subjects src/data/
+          git add -A src/data
+          if ! git diff --cached --quiet; then
             cp ../new/status.json src/data/status.json
-            git commit -qam 'Update course data from the nightly check'
+            git add -A src/data
+            git commit -qm 'Update course data from the nightly check'
             git push origin HEAD:main
           fi
+          # Keep the newest date of every slice, in case main holds older ones than this branch.
+          git fetch -q --depth 1 origin data-status && git show FETCH_HEAD:status.json > ../old.json || echo '{}' > ../old.json
+          node -e "
+            const fs = require('fs'), a = JSON.parse(fs.readFileSync('../new/status.json')), b = JSON.parse(fs.readFileSync('../old.json'));
+            for (const k in a) if (b[k] > a[k]) a[k] = b[k];
+            fs.writeFileSync('../new/status.json', JSON.stringify(a, null, 1));"
           # A single, replaced commit, so daily dates do not fill the history.
           git checkout -q --orphan data-status
           git rm -rfq . && cp ../new/status.json status.json && git add status.json
@@ -101,7 +112,7 @@ jobs:
           fi
           gh label create "$label" --force --color F2A900 --description 'Opened by the nightly data check'
           open=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
-          id=$(grep -oE 'Change ID: `[0-9a-f]{12}`' data-review.md || true)
+          id=$(grep -oE 'Change ID: `[0-6]-[0-9a-f]{12}`' data-review.md || true)
           printf '\n[Workflow run](%s)\n' "$RUN" >> data-review.md
           if [ -z "$open" ]; then
             gh issue create --title "$title" --label "$label" --body-file data-review.md

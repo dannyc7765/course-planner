@@ -1,0 +1,7 @@
+{"code":"TBT","name":"Middle Eastern & South Asian Studies","courses":[
+{"id":"0199801","number":"101","title":"Elementary Tibetan I","credits":[5,5],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0199811","number":"102","title":"Elementary Tibetan II","credits":[5,5],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0216381","number":"201","title":"Intermediate Tibetan I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0216391","number":"202","title":"Intermediate Tibetan II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0267191","number":"497R","title":"Directed Reading in Tibetan","credits":[1,6],"ger":"Intercultural Communication(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false}
+]}

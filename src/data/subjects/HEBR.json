@@ -1,0 +1,18 @@
+{"code":"HEBR","name":"Middle Eastern & South Asian Studies","courses":[
+{"id":"0065401","number":"101","title":"Elementary Modern Hebrew I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0065421","number":"102","title":"Elementary Modern Hebrew II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0065491","number":"201","title":"Intermediate Modern Hebrew I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0065511","number":"202","title":"Intermediate Modern Hebrew II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0065581","number":"301","title":"Advanced Modern Hebrew I","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0257321","number":"301W","title":"Advanced Modern Hebrew I","credits":[4,4],"ger":"Intercult.Comm. w. CW(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0235191","number":"302","title":"Advanced Modern Hebrew II","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0065601","number":"302W","title":"Advanced Modern Hebrew II","credits":[4,4],"ger":"Intercult.Comm. w. CW(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0239551","number":"370","title":"Topics in Hebrew","credits":[1,4],"ger":null,"offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0065641","number":"370W","title":"Topics in Hebrew","credits":[1,5],"ger":"Continuing Comm.& Writing(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0065651","number":"371","title":"Readings in Classical Hebrew","credits":[3,3],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0065731","number":"415R","title":"Reading Modern Hebrew","credits":[3,3],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0065741","number":"430R","title":"Modern Hebrew Literature","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0065751","number":"435","title":"Hebrew of the Israeli Media","credits":[3,3],"ger":"Intercult.Comm.with ETHN(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0212761","number":"440","title":"History of the Hebrew Language","credits":[3,3],"ger":null,"offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0065791","number":"497R","title":"Supervised Reading","credits":[1,12],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false}
+]}

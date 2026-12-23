@@ -70,8 +70,7 @@ jobs:
       - uses: actions/download-artifact@v4
         if: inputs.publish-data
         with: { name: course-data, path: src/data }
-      - name: Use the date of the last successful nightly check
-        if: ${{ !inputs.publish-data }}
+      - name: Use the newest date recorded for each part of the data
         run: |
           if git fetch -q --depth 1 origin data-status; then
             git show FETCH_HEAD:status.json > /tmp/status.json

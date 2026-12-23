@@ -1,0 +1,13 @@
+{"code":"ECS","name":"Emory College","courses":[
+{"id":"0250321","number":"100","title":"Peer Mentoring and Leadership","credits":[1,2],"ger":null,"offered":[],"consent":true,"prerequisite":false},
+{"id":"0259971","number":"101","title":"Emory Essentials","credits":[1,1],"ger":null,"offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0253941","number":"102","title":"The Liberal Arts Edge","credits":[1,1],"ger":null,"offered":[],"consent":true,"prerequisite":false},
+{"id":"0208231","number":"190","title":"Emory College Freshman Seminar","credits":[3,3],"ger":"First Year Seminar(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0261681","number":"200","title":"Arts, Culture, and Dialogue","credits":[1,1],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0261091","number":"201","title":"Emory Edge: Transfers","credits":[1,1],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0268881","number":"250","title":"Introduction to Community Engagement","credits":[0,0],"ger":"Experience and Application(*)","offered":["Fall","Spring","Summer"],"consent":true,"prerequisite":false},
+{"id":"0247431","number":"300R","title":"Honor Council Practicum","credits":[2,2],"ger":null,"offered":[],"consent":true,"prerequisite":false},
+{"id":"0247441","number":"400R","title":"Honor Council Advanced Practicum","credits":[2,2],"ger":null,"offered":[],"consent":true,"prerequisite":false},
+{"id":"0258831","number":"470","title":"FCHI Honors Fellow Seminar","credits":[1,1],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0237621","number":"491","title":"Arts Management Capstone","credits":[3,3],"ger":null,"offered":["Spring"],"consent":true,"prerequisite":false}
+]}

@@ -1,0 +1,6 @@
+{"code":"CBSC","name":"Political Science","courses":[
+{"id":"0088912","number":"370A","title":"Community Building and Social Change I - Principles and Perspectives","credits":[3,3],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0241042","number":"370B","title":"Planning Community Initiatives","credits":[4,4],"ger":"Experience and Application(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0228534","number":"370L","title":"Planning Comm.Initiatives-Lab","credits":[1,1],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0208342","number":"492R","title":"Practicum in Community Building and Social Change","credits":[2,2],"ger":null,"offered":[],"consent":false,"prerequisite":false}
+]}
