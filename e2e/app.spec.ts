@@ -115,6 +115,8 @@ test('never scrolls sideways', async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(MID);
+    await page.getByRole('searchbox', { name: 'Find a course' }).fill('CS 253');
+    await page.getByRole('searchbox', { name: 'Find a course' }).press('Enter');
     if (await page.getByRole('button', { name: 'Draft my plan' }).isVisible()) await page.getByRole('button', { name: 'Draft my plan' }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `at ${width}px`).toBeLessThanOrEqual(0);
     await page.goto('about:blank');
@@ -193,9 +195,64 @@ test('the owner can keep a browser out of the count', async ({ page }) => {
   await expect.poll(() => sent.length).toBe(1);
 });
 
+test('search shows what a course needs and opens, one step at a time', async ({ page }) => {
+  await page.goto('/#done=CS-171');
+  const box = page.locator('#unlock'), search = box.getByRole('searchbox', { name: 'Find a course' });
+  expect((await box.boundingBox())!.y).toBeLessThan((await page.locator('.board').boundingBox())!.y);
+  await search.fill('cs253');
+  await search.press('Enter');
+  await expect(box.getByRole('heading', { name: /^CS 253/ })).toBeFocused();
+  const [needs, opens] = [box.locator('.side').first(), box.locator('.side').last()];
+  await expect(needs.getByRole('button', { name: 'CS 171 (completed)' })).toBeVisible();
+  await expect(opens.locator('li').filter({ hasText: 'CS 350' })).toContainText('Also needs: CS 255');
+  await expect(opens.locator('li').filter({ hasText: 'CS 377' })).toContainText('No other course needed.');
+  await expect(opens).not.toContainText('CS 452');
+  await opens.getByRole('button', { name: 'Show one step further' }).click();
+  await expect(opens.locator('li').filter({ hasText: 'CS 452' })).toContainText('Needs: CS 350');
+  await needs.getByRole('button', { name: 'Show one step earlier' }).click();
+  await expect(needs.locator('li').filter({ hasText: /^CS 171 / })).toContainText('Needs: CS 170 or Oxford CS 170');
+  await opens.getByRole('button', { name: /^CS 350/ }).click();
+  await expect(box.getByRole('heading', { name: /^CS 350/ })).toBeFocused();
+  await expect(opens).not.toContainText('steps away'); // a new course starts from direct links again
+  await box.getByRole('button', { name: 'Close unlock results' }).click();
+  await expect(box.locator('.links')).toHaveCount(0);
+  await expect(search).toBeFocused();
+});
+
+test('unlock search handles unclear courses and no match', async ({ page }) => {
+  await page.goto('/');
+  const box = page.locator('#unlock'), search = box.getByRole('searchbox');
+  await search.fill('math 250');
+  await box.locator('.found button').first().click();
+  await expect(box.locator('.side').first()).toContainText('Check with your advisor.');
+  await search.fill('zzz');
+  await expect(box).toContainText('Nothing matches “zzz”.');
+});
+
+test('the report link carries the rule and source, never the student’s courses', async ({ page }) => {
+  await page.goto('/#done=CS-170.MATH-111&to=CS-452');
+  const read = async (scope: ReturnType<Page['locator']>) => new URL((await scope.getByRole('link', { name: /Report a wrong prerequisite/ }).getAttribute('href'))!);
+  await page.getByRole('button', { name: 'Draft my plan' }).click();
+  await node(page, 'CS 350').click();
+  await page.locator('#unlock').getByRole('searchbox').fill('CS 350');
+  await page.locator('#unlock').getByRole('searchbox').press('Enter');
+  const [a, b] = [await read(page.locator('.details')), await read(page.locator('#unlock'))];
+  expect(a.href).toBe(b.href);
+  expect(a.searchParams.get('body')).toContain('CS 253 and CS 255');
+  expect(a.searchParams.get('body')).toMatch(/https:\/\/(atlas|college\.catalog)\.emory\.edu/);
+  for (const mine of ['CS 170', 'CS-170', 'MATH 111', 'MATH-111', 'CS 452', 'CS-452', 'Spring20', 'Fall20']) expect(decodeURIComponent(a.href)).not.toContain(mine);
+});
+
 const STATES: Record<string, (page: Page) => Promise<void>> = {
   'empty page': async (page) => { await page.goto('/'); },
   'course details open': async (page) => { await page.goto(MID); await node(page, 'CS 350').click(); },
+  'unlock search with every step shown': async (page) => {
+    await page.goto('/#done=CS-171');
+    await page.getByRole('searchbox', { name: 'Find a course' }).fill('CS 253');
+    await page.getByRole('searchbox', { name: 'Find a course' }).press('Enter');
+    for (const name of ['Show one step further', 'Show one step earlier']) while (await page.getByRole('button', { name }).count()) await page.getByRole('button', { name }).click();
+    await page.getByRole('searchbox', { name: 'Find a course' }).fill('cs');
+  },
   'broken plan with every section open': async (page) => {
     await page.goto(MID);
     await page.getByRole('button', { name: 'Draft my plan' }).click();

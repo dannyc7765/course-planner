@@ -28,7 +28,7 @@ So a nightly full update is the wrong design. In order of preference:
 
 ## What the site should become
 
-One map of 3,489 courses would be unreadable. Most courses have few links, and most students care about one course at a time. The order on the page should be:
+One map of 3,489 courses would be unreadable. Most courses have few links, and most students care about one course at a time. The CS site already follows this order, using only current data. The order on the page should be:
 
 1. **Search.** One box, for a course number or title in any subject.
 2. **What does this unlock?** For the chosen course: what it needs on the left, the course in the middle, what it opens on the right. Show direct links first, and open further steps on request.
