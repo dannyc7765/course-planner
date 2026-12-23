@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 
-const P = 'src/lib/planner.ts', R = 'src/lib/rule.ts', S = 'src/lib/share.ts', D = 'src/data/courses.json', I = 'src/lib/report.ts', E = 'src/lib/explore.ts', N = 'scripts/lib/courses.mjs';
+const P = 'src/lib/planner.ts', R = 'src/lib/rule.ts', S = 'src/lib/share.ts', D = 'src/data/courses.json', I = 'src/lib/report.ts', E = 'src/lib/explore.ts', N = 'scripts/lib/courses.mjs', L = 'scripts/lib/polite.mjs';
 const BUGS = [
   ['AND is treated as OR when unlocking', P, "'all' in rule ? rule.all.every((r) => satisfied", "'all' in rule ? rule.all.some((r) => satisfied"],
   ['Missing list keeps finished courses', P, '.map((r) => missing(r, done)).filter((r) => r !== null)', '.filter((r) => r !== null)'],
@@ -23,6 +23,7 @@ const BUGS = [
   ['The credits filter ignores the upper end of a range', E, 'e.credits[0] <= Number(f.credits) && Number(f.credits) <= e.credits[1]', 'e.credits[0] === Number(f.credits)'],
   ['Courses outside CS and Math claim a known rule', E, "Boolean(c && c.kind !== 'other')", 'Boolean(c) || !c'],
   ['A changed prerequisite outside CS is published without review', N, 'a.get(id).prerequisite !== b.get(id).prerequisite || ', ''],
+  ['Emory’s sites are read without approval', L, '!fake && approval && ', 'false && '],
   ['One prerequisite is wrong in the data (CS 442 needs CS 325)', D, null, (json) => { const d = JSON.parse(json); d.courses.find((c) => c.code === 'CS 442').rule = { course: 'CS 325' }; return JSON.stringify(d); }],
 ];
 

@@ -86,7 +86,7 @@ function Course({ code, done, onPick }: { code: string; done: ReadonlySet<string
         <div><dt>GER</dt><dd>{c.ger?.replace(/\(\*\)$/, '') ?? 'None listed'}</dd></div>
         <div><dt>Usual semester</dt><dd>{c.offered.join(', ') || 'Not stated'}</dd></div>
         <div><dt>Consent</dt><dd>{c.consent ? 'Required' : 'Not required'}</dd></div>
-        <div><dt>Source</dt><dd><a href={`https://college.catalog.emory.edu/courses/${c.id}`} target="_blank" rel="noreferrer">Emory College Catalog</a>, checked {sayDay(catalogDate(c.id))}</dd></div>
+        <div><dt>Source</dt><dd><a href={`https://college.catalog.emory.edu/courses/${c.id}`} target="_blank" rel="noreferrer">Emory College Catalog</a>, read {sayDay(catalogDate(c.id))}</dd></div>
       </dl>)}
     </div>
     {known ? <Before code={code} done={done} onPick={onPick} /> : pages.length > 0 && <Elsewhere code={code} page={pages.find((p) => p.prerequisite) ?? pages[0]!} />}

@@ -186,7 +186,7 @@ test('plans can use summers', async ({ page }) => {
 
 test('says when the data was last checked', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText(/^Catalog facts checked since [A-Z][a-z]+ \d+, 20\d\d/)).toBeVisible();
+  await expect(page.getByText(/^Course facts read [A-Z][a-z]+ \d+, 20\d\d/)).toBeVisible();
 });
 
 test('the owner can keep a browser out of the count', async ({ page }) => {

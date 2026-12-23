@@ -74,7 +74,7 @@ export function App() {
         <div>
           <h1>Switchboard</h1>
           <p>Unofficial course finder for Emory College, with a planner for CS students. Not run or endorsed by Emory University.</p>
-          <p className="checked">Catalog facts checked since {day(catalogSince)}. CS and Math prerequisites read {day(atlasChecked)}.</p>
+          <p className="checked">Course facts read {day(catalogSince)}. CS and Math prerequisites read {day(atlasChecked)}.</p>
         </div>
         <div className="actions no-print">
           <button type="button" onClick={share}>{copied ? 'Link copied' : 'Copy share link'}</button>
@@ -251,7 +251,7 @@ function Sources() {
       <h2 id="sources-title">Where this comes from</h2>
       <p>Titles, credits, GERs, usual semesters and consent come from the <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>. Outside CS and Math, this site knows only whether a course has a prerequisite, and sends you to Atlas for the rule.</p>
       <p>CS and Math prerequisites come from the public <a href="https://atlas.emory.edu/">Course Atlas</a> and <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>, covering {terms.at(-1)!.name} to {terms[0]!.name}. Where a rule is missing or unclear, the course says “check with your advisor”.</p>
-      <p><b>Last checked:</b> CS and Math catalog pages {day(catalogChecked)}, every other catalog page on or after {day(catalogSince)}, Atlas {day(atlasChecked)}. CS and Math pages are compared with the catalog every night, and the rest over a week. If anything important changes, the site keeps the old data until a person has reviewed it.</p>
+      <p><b>Last read:</b> CS and Math catalog pages {day(catalogChecked)}, every other catalog page {day(catalogSince)}, Atlas {day(atlasChecked)}. <b>Nothing here updates automatically right now.</b> Both Emory sites ask automated readers for a browser check, so this project has stopped reading them until Emory approves. Use the source links for current facts.</p>
       <p>The <a href="https://computerscience.emory.edu/undergraduate/faqs.html">CS department FAQ</a> says a prerequisite must be finished before the next course starts, not taken alongside it, and that an S grade satisfies a prerequisite. Courses that count toward the degree still need a letter grade.</p>
       <p>Your courses stay in this page’s address and are never sent to a server. The site sets no cookies.{counting && ' It counts page visits and plans created, without your courses or anything that identifies you.'}{counting && excluded && ' This browser is not counted.'} Always confirm your plan with your advisor and Degree Tracker.</p>
       <details className="no-print">

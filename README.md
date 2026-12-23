@@ -32,7 +32,7 @@ For CS and the Math that CS students take:
 
 **All subjects.** Facts come from each course's page in the [Emory College Catalog](https://college.catalog.emory.edu/): code, title, department name, credits, GER, usual semesters, consent, whether a prerequisite exists, and the page link. On 2026-12-23 the catalog's own list had 3,489 entries, and all of them are here, in 67 subjects. A few are placeholders rather than classes, such as `EAS 999XFR` and `GENEDRQT IECS`. They are kept because the catalog lists them.
 
-The catalog's sitemap, last updated in March 2026, did not match that list. It named 483 pages the list no longer has and lacked 130 newer ones. The newer pages were found through the links in the catalog's public course list, never by guessing addresses. The nightly check still finds new courses through the sitemap, so **courses added after 2026-12-23 may be missing** until Emory updates it.
+The catalog's sitemap, last updated in March 2026, did not match that list. It named 483 pages the list no longer has and lacked 130 newer ones. The newer pages were found through the links in the catalog's public course list, never by guessing addresses. **Courses added after 2026-12-23 may be missing.**
 
 **CS and Math.** Rules come from Emory's public [Course Atlas](https://atlas.emory.edu/), course records from the [Emory College Catalog](https://college.catalog.emory.edu/), and degree requirements from the CS department's [BA](https://computerscience.emory.edu/undergraduate/degrees-and-requirements/cs-ba.html) and [BS](https://computerscience.emory.edu/undergraduate/degrees-and-requirements/cs-bs.html) pages. Every record keeps its source link and the date it was checked. Course descriptions are not copied.
 
@@ -46,17 +46,17 @@ If a rule is missing, unclear, topic-based, needs department consent, or belongs
 - `src/lib/planner.ts` holds all planning logic as pure functions, with no interface code.
 - `src/lib/explore.ts` is the search across subjects. A small index loads after the first paint, and one file per subject loads when a course is opened.
 - `src/ui/` is the React interface. The map is laid out from the rules themselves, not by hand.
-- `scripts/nightly.mjs` checks the data and decides whether changes may be published.
+- `scripts/nightly.mjs` checks the data and decides whether changes may be published (off for now, see below).
 
 An Oxford College course opens another course only when the official rule names it. Atlas lists `CS_OX 253` for CS 315 but not for CS 377, so with only `CS_OX 253` completed, CS 377 says to check with an advisor.
 
 ## Keeping the data current
 
-Every night a GitHub Action reads the catalog pages for the CS and Math courses in the planner, plus about one seventh of the rest, so every page is checked about once a week. It makes one request at a time, two seconds apart, under an honest name that links to this repository. It stops at the first error and never retries.
+**Nothing updates automatically right now.** Course facts, prerequisites and term listings are as read on 2026-12-23, and the site says so.
 
-New data is published only if every test passes. If a prerequisite or consent flag changes, a course is added or renumbered, or more than 5% of the records read that night change, the site keeps the old data and an issue is opened for review.
+On that date both Emory sites began answering automated requests with a browser check: Course Atlas first, then the catalog, 149 requests into a trial of the nightly check. This project does not work around that. Both readers are off, and the code sends nothing to either site until Emory approves.
 
-**Course Atlas is not part of the nightly check yet.** On 2026-12-23 it began answering automated requests with a browser check, and this project does not work around that. Prerequisites and term listings are therefore as read on that date, and the site says so. The nightly check still notices when the catalog gives a course a different prerequisite rule number, but not a rewording under the same number. The Atlas reader, including automatic discovery of new Spring, Summer and Fall terms, is finished and tested against a stand-in server. It stays off until Emory permits it.
+The nightly check is built and waiting. It would read the CS and Math catalog pages every night plus about one seventh of the rest: one request at a time, two seconds apart, under an honest name that links to this repository, stopping at the first error without retrying. New data would be published only if every test passes. If a prerequisite or consent flag changes, a course is added or renumbered, or more than 5% of the records read that night change, the site would keep the old data and open an issue for review. The Atlas reader, including discovery of new Spring, Summer and Fall terms, is tested against a stand-in server only.
 
 What it would take to add prerequisite rules for other subjects is in [docs/EXPANDING.md](docs/EXPANDING.md).
 
@@ -77,15 +77,15 @@ What it would take to add prerequisite rules for other subjects is in [docs/EXPA
 | Planner records marked "check with your advisor" | 31 | `npm run stats` |
 | Random course histories compared | 12,000, with 0 disagreements | `npm run test:brute` |
 | Course states compared in those histories | 1,080,000 | `npm run test:brute` |
-| Planted bugs caught | 18 of 18 | `npm run test:mutants` |
+| Planted bugs caught | 19 of 19 | `npm run test:mutants` |
 | Browser and accessibility tests | 71 passed, 1 skipped (mouse dragging, on the phone profile) | `npm run test:e2e` |
-| JavaScript size, gzipped | 88.1 kB | `npm run stats` |
+| JavaScript size, gzipped | 88.2 kB | `npm run stats` |
 | Search index, gzipped, loaded after the first paint | 36.7 kB | `npm run stats` |
 | Largest subject file, gzipped | 4.2 kB | `npm run stats` |
-| First paint, development computer | 72 ms | `npm run stats` |
-| First paint, simulated slow 4G and 4x slower processor | 516 ms | `npm run stats` |
-| CS board usable, same slow simulation | 1,733 ms | `npm run stats` |
-| Search ready, same slow simulation | 1,953 ms | `npm run stats` |
+| First paint, development computer | 64 ms | `npm run stats` |
+| First paint, simulated slow 4G and 4x slower processor | 532 ms | `npm run stats` |
+| CS board usable, same slow simulation | 1,768 ms | `npm run stats` |
+| Search ready, same slow simulation | 1,987 ms | `npm run stats` |
 
 Timings are medians of 7 loads on one computer and vary between runs.
 
@@ -99,7 +99,7 @@ The accessibility tests use axe on six page states, in light and dark mode, at d
 - It covers Emory College only, not Oxford College, Business or Nursing, apart from the Oxford courses that CS and Math rules name.
 - "Usual semester" is the catalog's own wording, not a promise. Many pages give none.
 - "Listed in Atlas" is a record of past and current terms, never a promise that a course will be offered.
-- Rules can change. `npm run data:check` compares one night's share of the data with the live catalog, and `npm run catalog:compare` does it for random courses.
+- Rules and course facts can change, and this copy will go out of date until Emory approves automated reading. `npm run data:check` and `npm run catalog:compare` compare it with the live catalog, and are off until then.
 
 ## Run it
 

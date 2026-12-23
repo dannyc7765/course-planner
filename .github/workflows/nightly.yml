@@ -17,6 +17,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
+    # Off until Emory approves: on 2026-12-23 the catalog asked this check for a browser check. See PROGRESS.md.
+    if: vars.CATALOG_ACCESS == 'permitted'
     runs-on: ubuntu-latest
     timeout-minutes: 75 # about 560 pages, one at a time
     outputs:
@@ -30,6 +32,7 @@ jobs:
         env:
           ACCEPT: ${{ inputs.accept }}
           ATLAS_ACCESS: ${{ vars.ATLAS_ACCESS }}
+          CATALOG_ACCESS: ${{ vars.CATALOG_ACCESS }}
       - uses: actions/upload-artifact@v4
         with: { name: course-data, path: src/data, retention-days: 14 }
       - uses: actions/upload-artifact@v4

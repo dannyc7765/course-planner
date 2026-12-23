@@ -62,7 +62,7 @@ await browser.close(); server.close();
 
 console.table({
   'Catalog courses': titles.length, 'Subjects': index.subjects.length, 'Tracked CS and Math records': courses.length, 'CS courses in the catalog': n((c) => c.kind === 'cs' && c.catalog),
-  'Records with a readable official rule': n((c) => !c.check), 'Marked check with your advisor': n((c) => c.check), 'Catalog pages checked nightly': n((c) => c.catalog), 'Catalog checked': status.catalogChecked, 'Atlas read': status.atlasChecked,
+  'Records with a readable official rule': n((c) => !c.check), 'Marked check with your advisor': n((c) => c.check), 'CS and Math records with a catalog page': n((c) => c.catalog), 'Catalog checked': status.catalogChecked, 'Atlas read': status.atlasChecked,
   'Random courses compared with live pages': compare.courses, 'Fields compared': compare.fields, 'Field mismatches': compare.mismatches,
   'Catalog entries with a prerequisite': Object.values(subjectFiles).flatMap((x) => x.courses).filter((c) => c.prerequisite).length, 'Catalog entries with no usual semester': Object.values(subjectFiles).flatMap((x) => x.courses).filter((c) => !c.offered.length).length,
   'Random histories compared': brute.histories, 'Course states compared': brute.courseStates, 'Missing-requirement checks': brute.missingChecks, 'Disagreements': brute.disagreements,

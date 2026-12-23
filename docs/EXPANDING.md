@@ -13,7 +13,7 @@ The catalog says only that a rule exists. The rule itself is in Atlas. These are
 
 The best way is still to ask Emory for one export of course numbers and requirement rules. That replaces thousands of requests with one file.
 
-**Atlas must say yes first.** On 2026-12-23 it began answering automated requests with a browser check. The planner does not work around that.
+**Emory must say yes first.** On 2026-12-23 both Atlas and the catalog began answering automated requests with a browser check. The planner does not work around that.
 
 ## What the site would gain
 

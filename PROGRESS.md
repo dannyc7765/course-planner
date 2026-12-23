@@ -12,17 +12,18 @@ Launched 2026-12-23 with Danny's approval.
 - Counting is on. One test visit and one test plan arrived in GoatCounter on 2026-12-23; leave them out of any usage number.
 - The nightly workflow ran once by hand on 2026-12-23 and saved its date to `data-status`. Its scheduled run, its review issue and its data commit had not run yet at that point.
 - The unlock search and the "Report a wrong prerequisite" link are merged and live (pull request 2).
-- Branch `all-subjects` adds search and filters for all 3,489 entries on the Emory College catalog's list of 2026-12-23. 50 random courses matched their live pages. Ask Danny before merging, because merging deploys.
+- Pull request 3 adds search and filters for all 3,489 entries on the Emory College catalog's list of 2026-12-23. 50 random courses matched their live pages. Ask Danny before merging anything, because merging deploys.
 
 ## Still open
 
+- **Catalog access.** On 2026-12-23 the catalog also asked for a browser check, 149 requests into the nightly trial on GitHub, after about 3,900 requests that day. The cause is not known. Danny paused the nightly workflow (`gh workflow disable nightly.yml`), and `scripts/lib/polite.mjs` refuses to contact either site without approval. Once Emory agrees: `gh variable set CATALOG_ACCESS --body permitted`, `gh workflow enable nightly.yml`, then run it by hand. The new version has never completed a run. For local scripts, set the same variable in the shell.
 - **Atlas access.** Atlas's firewall started sending automated requests a browser check on 2026-12-23. Do not work around it (no browser-like user agent, no scripted browser). A permission request is drafted in `private/`. Once Emory agrees: `gh variable set ATLAS_ACCESS --body permitted`, run the nightly workflow by hand, and expect it to hold for review the first time.
 - Until then, no Summer listings are stored, new terms are not picked up, and prerequisites are as read on 2026-12-23.
-- **Courses newer than 2026-12-23.** The nightly check finds new pages through the sitemap, which dates from March 2026 and lacked 130 listed courses. To refresh by hand: open the catalog's public course list in a browser, collect its links, save the IDs as `private/catalog/live.json` (`[["0037201"], ...]`), run `npm run catalog:download`, then `npm run catalog:build`, and update `catalogTotal` and `catalogTotalDate` in `src/data/status.json`.
+- **Courses newer than 2026-12-23.** The nightly check finds new pages through the sitemap, which dates from March 2026 and lacked 130 listed courses. To refresh, only after Emory approves: open the catalog's public course list in a browser, collect its links, save the IDs as `private/catalog/live.json` (`[["0037201"], ...]`), run `npm run catalog:download`, then `npm run catalog:build`, and update `catalogTotal` and `catalogTotalDate` in `src/data/status.json`.
 - Danny checks the core prerequisite table against Atlas by eye.
 - Test on a real phone and with a screen reader. The script for five students is `private/student-test.md`; run it after `all-subjects` is live.
 
-## Nightly check (`.github/workflows/nightly.yml`)
+## Nightly check (`.github/workflows/nightly.yml`), paused
 
 It reads the CS and Math pages every night and about one seventh of the rest (page ID modulo 7). A change ID starts with its seventh, so accepting it rereads the same pages.
 

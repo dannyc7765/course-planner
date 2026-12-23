@@ -168,6 +168,24 @@ describe('the all-subject catalog', () => {
     expect(asked).not.toContain(gone);
     expect(pages.every((p) => sliceOf(p.id) === slice)).toBe(true);
   });
+  it('sends nothing to the catalog or Atlas without Emory’s approval', async () => {
+    const real = globalThis.fetch, saved = { ...process.env };
+    const sent: string[] = [];
+    globalThis.fetch = (async (url: string) => { sent.push(url); return new Response('ok'); }) as typeof fetch;
+    try {
+      for (const [host, name] of [['college.catalog.emory.edu', 'CATALOG_ACCESS'], ['atlas.emory.edu', 'ATLAS_ACCESS']] as const) {
+        for (const value of [undefined, '', 'yes']) {
+          delete process.env[name];
+          if (value !== undefined) process.env[name] = value;
+          await expect(politeClient({ delay: 0 }).text(`https://${host}/robots.txt`)).rejects.toThrow('off until Emory approves');
+        }
+        expect(sent).toEqual([]);
+        process.env[name] = 'permitted';
+        expect(await politeClient({ delay: 0 }).text(`https://${host}/robots.txt`)).toBe('ok');
+        expect(sent.splice(0)).toHaveLength(1);
+      }
+    } finally { globalThis.fetch = real; process.env = saved; }
+  });
   it('stops the nightly check at a missing page, and never retries', async () => {
     let sent = 0;
     const client = politeClient({ delay: 0, fetch: async () => { sent++; return reply('gone', 404); } });

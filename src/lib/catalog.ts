@@ -21,7 +21,7 @@ export interface Course {
   /** Atlas terms, of those checked, in which the course was listed. */
   terms: string[];
   source: { name: string; url: string } | null;
-  /** What the College Catalog says. Checked nightly. */
+  /** What the College Catalog says, on the day it was last read. */
   catalog: { url: string; title: string; credits: number | null; ruleId: string | null; consent: boolean; offered: Season[] } | null;
   checked: string;
 }
