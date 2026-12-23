@@ -1,0 +1,11 @@
+node_modules/
+dist/
+old-page.html
+private/
+test-results/
+playwright-report/
+.stryker-tmp/
+*.local
+.env
+.mutants/
+reports/
