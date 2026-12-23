@@ -51,6 +51,28 @@ export function unlockedBy(code: string, done: Done): string[] {
   return courses.filter((c) => stateOf(c.code, after) === 'ready' && stateOf(c.code, done) !== 'ready').map((c) => c.code);
 }
 
+/** Courses whose readable rule names `code`. */
+const namedBy = (code: string) => courses.filter((c) => coursesIn(c.rule).includes(code)).map((c) => c.code);
+
+/** Every course `code` counts toward, with what its rule still asks for once `code` is finished. */
+export function opens(code: string): { code: string; also: Rule | null }[] {
+  return namedBy(code).map((c) => ({ code: c, also: missing(courseOf(c).rule, new Set([code])) }));
+}
+
+/** Follow links outward one step at a time. Each course appears once, at its nearest step. */
+function layersFrom(code: string, links: (code: string) => string[]): string[][] {
+  const seen = new Set([code]), layers: string[][] = [];
+  for (let from = [code]; ;) {
+    const next = [...new Set(from.flatMap(links))].filter((c) => !seen.has(c));
+    if (!next.length) return layers;
+    next.forEach((c) => seen.add(c));
+    layers.push(next);
+    from = next;
+  }
+}
+export const stepsAfter = (code: string) => layersFrom(code, namedBy);
+export const stepsBefore = (code: string) => layersFrom(code, (c) => coursesIn(courseOf(c).rule));
+
 export interface Path {
   /** Courses grouped by step. Everything in a step can be taken in the same semester. */
   steps: string[][];

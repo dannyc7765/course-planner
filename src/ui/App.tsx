@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { atlasChecked, atlasLink, catalogChecked, courseOf, courses, openTerms, terms, type Course, type Kind, type Term } from '../lib/catalog';
 import { count, counting, excluded } from '../lib/count';
-import { counterpart, draftPlan, missing, sayCode, sayRule, shortestPath, stateOf, unlockedBy, withCounterparts, type Degree, type Plan } from '../lib/planner';
+import { counterpart, draftPlan, missing, opens as namedIn, sayCode, sayRule, shortestPath, stateOf, unlockedBy, withCounterparts, type Degree, type Plan } from '../lib/planner';
 import type { Rule } from '../lib/rule';
+import { sayPrerequisite } from '../lib/report';
 import { decode, encode } from '../lib/share';
+import { credits, findCourses, ReportLink, RuleTree, SourceLinks } from './bits';
 import { Board, Mark, STATE_WORDS } from './Board';
 import { Planner } from './Planner';
+import { Unlock } from './Unlock';
 
 const LISTED = courses.filter((c) => c.listed);
 const TARGETS = LISTED.filter((c) => c.kind === 'cs' || c.kind === 'math');
 const GROUPS: [Kind, string][] = [['cs', 'Computer Science'], ['math', 'Math'], ['oxford', 'Oxford College'], ['other', 'Other']];
-const credits = (c: Course) => (!c.credits ? '' : c.credits[0] === c.credits[1] ? `${c.credits[0]} cr` : `${c.credits[0]}–${c.credits[1]} cr`);
 const byList = (codes: string[]) => codes.map(sayCode).join(', ');
 
 export function App() {
@@ -82,6 +84,7 @@ export function App() {
       </header>
 
       <main>
+        <Unlock done={done} />
         <section className="console" aria-labelledby="map-title">
           <Picker done={done} onToggle={toggle} onClear={() => { setDone(new Set()); setSaid('Cleared all completed courses.'); }} />
           <div className="panel no-print">
@@ -182,9 +185,9 @@ function Row({ c, state, onToggle, term, children }: { term?: Term | null; c: Co
 
 function Picker({ done, onToggle, onClear }: { done: ReadonlySet<string>; onToggle: (code: string) => void; onClear: () => void }) {
   const [query, setQuery] = useState('');
-  const words = query.toLowerCase().replace(/([a-z])(\d)/g, '$1 $2').split(/\s+/).filter(Boolean);
+  const searching = query.trim() !== '';
   // Courses that exist only inside rules stay reachable by search, so "or MATH 119" can be satisfied.
-  const shown = courses.filter((c) => (c.listed || words.length > 0 || done.has(c.code)) && words.every((w) => `${sayCode(c.code)} ${c.title}`.toLowerCase().includes(w)));
+  const shown = findCourses(query).filter((c) => c.listed || searching || done.has(c.code));
   return (
     <div className="picker">
       <div className="picker-head"><h2>Completed <span className="count">{done.size}</span></h2>{done.size > 0 && <button type="button" className="quiet no-print" onClick={onClear}>Clear</button>}</div>
@@ -204,12 +207,6 @@ function Picker({ done, onToggle, onClear }: { done: ReadonlySet<string>; onTogg
       </div>
     </div>
   );
-}
-
-function RuleTree({ rule, done }: { rule: Rule; done: ReadonlySet<string> }): React.ReactNode {
-  if ('course' in rule) return <span className={`chip${done.has(rule.course) ? ' have' : ''}`}>{sayCode(rule.course)}{done.has(rule.course) && <span className="sr"> (completed)</span>}</span>;
-  const all = 'all' in rule, parts = all ? rule.all : rule.any;
-  return <span className={all ? 'all' : 'any'}>{parts.map((r, i) => <span key={i} className="part">{i > 0 && <i>{all ? 'and' : 'or'}</i>}<RuleTree rule={r} done={done} /></span>)}</span>;
 }
 
 function Details({ code, done, credit, onToggle, onTarget, onClose }: { code: string | null; done: ReadonlySet<string>; credit: ReadonlySet<string>; onToggle: (c: string) => void; onTarget: (c: string) => void; onClose: () => void }) {
@@ -235,19 +232,16 @@ function Details({ code, done, credit, onToggle, onTarget, onClose }: { code: st
         {c.rule ? <RuleTree rule={c.rule} done={done} /> : <p>{c.check ?? 'None listed.'}</p>}
         {gap && <p><Gap rule={gap} /></p>}
         <SourceLinks c={c} />
+        <ReportLink code={code} />
       </div>
       <div>
         <h4>{done.has(code) || via ? 'Named in the rules for' : 'Finishing it now unlocks'}</h4>
-        <p>{done.has(code) || via ? (byList(courses.filter((x) => JSON.stringify(x.rule).includes(`"${code}"`)).map((x) => x.code)) || 'No other course.') : opens.length ? byList(opens) : 'Nothing on its own.'}</p>
+        <p>{done.has(code) || via ? (byList(namedIn(code).map((x) => x.code)) || 'No other course.') : opens.length ? byList(opens) : 'Nothing on its own.'}</p>
         {openTerms.map((t) => <Listed key={t.code} c={c} term={t} />)}
         {c.catalog && c.catalog.offered.length > 0 && <p className="dim">Catalog: typically {c.catalog.offered.join(', ')}</p>}
       </div>
     </div>
   );
-}
-
-function SourceLinks({ c }: { c: Course }) {
-  return <p className="dim">{c.source && <a href={c.source.url} target="_blank" rel="noreferrer">{c.source.name}</a>}{c.catalog && c.catalog.url !== c.source?.url && <>, <a href={c.catalog.url} target="_blank" rel="noreferrer">Catalog</a></>}, read {c.checked}</p>;
 }
 
 function Sources() {
@@ -263,7 +257,7 @@ function Sources() {
         <div className="table" tabIndex={0} role="region" aria-label="All prerequisites and sources">
           <table>
             <thead><tr><th>Course</th><th>Prerequisites</th><th>Source</th></tr></thead>
-            <tbody>{LISTED.map((c) => <tr key={c.code}><th scope="row">{sayCode(c.code)}<small>{c.title}</small></th><td>{c.check ? `Check with your advisor. ${c.check}` : c.rule ? sayRule(c.rule) : 'None listed'}</td><td><SourceLinks c={c} /></td></tr>)}</tbody>
+            <tbody>{LISTED.map((c) => <tr key={c.code}><th scope="row">{sayCode(c.code)}<small>{c.title}</small></th><td>{sayPrerequisite(c.code)}</td><td><SourceLinks c={c} /></td></tr>)}</tbody>
           </table>
         </div>
       </details>

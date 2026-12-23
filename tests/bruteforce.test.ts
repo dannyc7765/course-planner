@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { byCode, courses } from '../src/lib/catalog';
-import { auditDegree, checkPlan, draftPlan, missing, shortestPath, stateOf, type Plan } from '../src/lib/planner';
+import { auditDegree, checkPlan, draftPlan, missing, opens, shortestPath, stateOf, type Plan } from '../src/lib/planner';
 import { coursesIn } from '../src/lib/rule';
 
 type Has = (code: string) => boolean;
@@ -100,6 +100,27 @@ const flat = (code: string) => [...new Set(coursesIn(byCode.get(code)!.rule))];
 describe(`brute-force comparison (${HISTORIES} histories, seed ${SEED})`, () => {
   it('covers exactly the courses whose rule is readable', () => {
     expect(Object.keys(HAND).sort()).toEqual(courses.filter((c) => !c.check).map((c) => c.code).sort());
+  });
+
+  it('agrees on what every course opens, and what else is needed', () => {
+    const truth = (r: ReturnType<typeof missing>, h: Has): boolean => !r || ('course' in r ? h(r.course) : 'all' in r ? r.all.every((x) => truth(x, h)) : r.any.some((x) => truth(x, h)));
+    for (const code of codes) {
+      const claimed = new Map(opens(code).map((o) => [o.code, o.also]));
+      for (const [target, test] of Object.entries(HAND)) {
+        // `code` matters to `target` exactly when, for some set of other courses, adding it changes the answer.
+        const others = flat(target).filter((c) => c !== code);
+        let matters = false;
+        for (let mask = 0; mask < 1 << others.length; mask++) {
+          const extra = new Set(others.filter((_, b) => mask & (1 << b)));
+          const after = test((c) => c === code || extra.has(c));
+          if (after !== test((c) => extra.has(c))) matters = true;
+          if (claimed.has(target) && truth(claimed.get(target)!, (c) => extra.has(c)) !== after) throw new Error(`${code} opens ${target}: "also needs" is wrong with [${[...extra]}]`);
+        }
+        if (matters !== claimed.has(target)) throw new Error(`${code} opens ${target}: planner says ${claimed.has(target)}, checker says ${matters}`);
+        claimed.delete(target);
+      }
+      expect([...claimed.keys()], `${code} claims to open a course with no readable rule`).toEqual([]);
+    }
   });
 
   it('agrees on every course, every missing requirement, a shortest path and a plan', () => {

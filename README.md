@@ -10,10 +10,12 @@ Not run or endorsed by Emory University. Always confirm a plan with your advisor
 
 ## What it does
 
+- Answers "What does this unlock?" for any course: what it needs, what it opens, and what else each opened course needs. Further steps appear on request.
 - Shows what you can take next, what is locked, and exactly what each locked course is missing.
 - Shows "Listed for Spring 2027" only when Atlas lists the course for that semester, with a link to Atlas for sections and seats.
 - Finds the shortest prerequisite path to any CS course or listed Math course.
 - Drafts a CS BA or BS semester plan you can rearrange, with or without summers, and warns when a move breaks a prerequisite.
+- Has a "Report a wrong prerequisite" link that fills in a GitHub issue with the course, the rule shown and its source, and never the student's own courses.
 - Shares through a link and prints cleanly. No account. Your courses stay in the part of the address that browsers never send to a server.
 
 ## Where the data comes from
@@ -55,18 +57,18 @@ A separate checker, with every rule written out a second time from the Atlas tex
 | Catalog pages compared with the stored data on 2026-12-23 | 64, with 0 changes, in 65 requests and 3.2 minutes | `npm run data:check` |
 | Random course histories compared | 12,000, with 0 disagreements | `npm run test:brute` |
 | Course states compared in those histories | 1,080,000 | `npm run test:brute` |
-| Planted bugs caught | 12 of 12 | `npm run test:mutants` |
-| Browser and accessibility tests | 45 passed, 1 skipped (mouse dragging, on the phone profile) | `npm run test:e2e` |
-| JavaScript size, gzipped | 82.0 kB | `npm run stats` |
-| First paint, development computer | 80 ms | `npm run stats` |
-| First paint, simulated slow 4G and 4x slower processor | 600 ms | `npm run stats` |
-| Board usable, same slow simulation | 2,333 ms | `npm run stats` |
+| Planted bugs caught | 15 of 15 | `npm run test:mutants` |
+| Browser and accessibility tests | 55 passed, 1 skipped (mouse dragging, on the phone profile) | `npm run test:e2e` |
+| JavaScript size, gzipped | 83.5 kB | `npm run stats` |
+| First paint, development computer | 56 ms | `npm run stats` |
+| First paint, simulated slow 4G and 4x slower processor | 496 ms | `npm run stats` |
+| Board usable, same slow simulation | 1,522 ms | `npm run stats` |
 
 Timings are medians of 7 loads on one computer and vary between runs.
 
-The first planted-bug run caught 11 of 12. The miss showed that a step in the degree matching could never change a result. That step was removed, the simpler version was checked against every possible assignment, and a different degree bug took its place.
+The first planted-bug run caught 11 of 12. The miss showed that a step in the degree matching could never change a result. That step was removed, the simpler version was checked against every possible assignment, and a different degree bug took its place. Later, a new bug that repeated courses in the unlock search was missed because the test tried only one course. The test now checks every course in both directions.
 
-The accessibility tests use axe on three page states, in light and dark mode, at desktop and phone sizes. Automated scans find only some accessibility problems.
+The accessibility tests use axe on four page states, in light and dark mode, at desktop and phone sizes. Automated scans find only some accessibility problems.
 
 ## Limits
 

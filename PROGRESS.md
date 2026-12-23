@@ -9,13 +9,16 @@ Launched 2026-12-23 with Danny's approval.
 - Site: https://dannyc7765.github.io/course-planner/
 - Repo: https://github.com/dannyc7765/course-planner
 - Every push to `main` runs all checks, then deploys only if they pass.
+- Counting is on. One test visit and one test plan arrived in GoatCounter on 2026-12-23; leave them out of any usage number.
+- The nightly workflow ran once by hand on 2026-12-23 and saved its date to `data-status`. Its scheduled run, its review issue and its data commit had not run yet at that point.
+- Branch `unlock-search` adds the "What does this unlock?" search and the "Report a wrong prerequisite" link. Ask Danny before merging, because merging deploys.
 
 ## Still open
 
 - **Atlas access.** Atlas's firewall started sending automated requests a browser check on 2026-12-23. Do not work around it (no browser-like user agent, no scripted browser). A permission request is drafted in `private/`. Once Emory agrees: `gh variable set ATLAS_ACCESS --body permitted`, run the nightly workflow by hand, and expect it to hold for review the first time.
 - Until then, no Summer listings are stored, new terms are not picked up, and prerequisites are as read on 2026-12-23.
 - Danny checks the core prerequisite table against Atlas by eye.
-- Test on a real phone and with a screen reader.
+- Test on a real phone and with a screen reader. The script for five students is `private/student-test.md`; run it after the unlock search is live.
 
 ## Nightly check (`.github/workflows/nightly.yml`)
 
@@ -33,10 +36,13 @@ A real prerequisite change needs both `src/data/courses.json` and the second cop
 - Automatic electives prefer CS over Math substitutes, then courses listed in more terms.
 - robots.txt: catalog allows all; the CS site and Atlas have none (404). The CS site's copyright link is itself a 404. Only facts are stored.
 
+- Unlock search (`src/ui/Unlock.tsx`): direct links first, one more step per press. It lists only courses with a readable rule that names the course. "Also needs" is the rest of the official rule and does not depend on the student's courses.
+- Report links are built from a course code alone (`src/lib/report.ts`), so completed courses cannot end up in a public issue.
+
 ## Known limits
 
 - CS 485 and CS 385 (topics) are one entry each, though Emory lets different topics count separately.
-- Board takes 2.3 to 3.7 s (varies by run) to become usable on simulated slow 4G with a 4x slower processor. First paint is under 1 s.
+- Board takes 1.5 to 3.7 s (varies by run) to become usable on simulated slow 4G with a 4x slower processor. First paint is under 1 s.
 - No screen-reader or real-phone session has been done, only automated checks and keyboard tests.
 
 ## Commands

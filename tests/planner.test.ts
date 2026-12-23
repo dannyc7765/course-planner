@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { byCode, courseOf, courses } from '../src/lib/catalog';
-import { addSemester, auditDegree, checkPlan, chooseCourses, DEGREES, draftPlan, missing, moveCourse, nextTerm, sayRule, seasonFits, seasonsFor, shortestPath, stateOf, unlockedBy, type Degree } from '../src/lib/planner';
+import { addSemester, auditDegree, checkPlan, chooseCourses, DEGREES, draftPlan, missing, moveCourse, nextTerm, opens, sayRule, seasonFits, seasonsFor, shortestPath, stateOf, stepsAfter, stepsBefore, unlockedBy, type Degree } from '../src/lib/planner';
 import { coursesIn, parseRule } from '../src/lib/rule';
+import { reportLink } from '../src/lib/report';
 import { decode, encode } from '../src/lib/share';
 
 const set = (...codes: string[]) => new Set(codes);
@@ -171,3 +172,55 @@ describe('share links', () => {
   });
 });
 
+describe('what does this unlock', () => {
+  it('names what else each opened course needs', () => {
+    const after = Object.fromEntries(opens('CS 253').map((o) => [o.code, o.also]));
+    expect(after['CS 377']).toBeNull();
+    expect(after['CS 350']).toEqual({ course: 'CS 255' });
+    expect(after['CS 325']).toEqual({ any: [{ course: 'CS 224' }, { course: 'CS_OX 224' }] });
+    expect(after['CS 452']).toBeUndefined(); // two steps away
+    expect(opens('CS 452')).toEqual([]);
+  });
+  it('puts direct links first, then one more step at a time, with no repeats', () => {
+    const steps = stepsAfter('CS 253');
+    expect(steps[0]).toEqual(opens('CS 253').map((o) => o.code));
+    expect(steps[1]).toEqual(expect.arrayContaining(['CS 452', 'CS 424', 'CS 442']));
+    expect(new Set(steps.flat()).size).toBe(steps.flat().length);
+    expect(stepsBefore('CS 350').slice(0, 2)).toEqual([['CS 253', 'CS 255'], ['CS 171', 'CS 171Z', 'CS_OX 171']]);
+    expect(stepsBefore('CS 170')).toEqual([]);
+  });
+  it('shows every reachable course once, at its true distance, in both directions', () => {
+    // Shortest distances between all pairs, by relaxing every link until nothing improves.
+    const codes = courses.map((c) => c.code), dist = new Map(codes.map((c) => [c, new Map([[c, 0]])]));
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const to of codes) for (const via of coursesIn(courseOf(to).rule)) for (const reach of dist.values()) {
+        const d = (reach.get(via) ?? Infinity) + 1;
+        if (d < (reach.get(to) ?? Infinity)) { reach.set(to, d); changed = true; }
+      }
+    }
+    const flat = (layers: string[][]) => layers.flatMap((l, i) => l.map((c) => `${c} ${i + 1}`)).sort();
+    for (const code of codes) {
+      expect(flat(stepsAfter(code)), code).toEqual([...dist.get(code)!].filter(([, d]) => d).map(([c, d]) => `${c} ${d}`).sort());
+      expect(flat(stepsBefore(code)), code).toEqual(codes.filter((c) => c !== code && dist.get(c)!.has(code)).map((c) => `${c} ${dist.get(c)!.get(code)}`).sort());
+    }
+  });
+  it('never claims a link to a course whose rule is unclear', () => {
+    for (const c of courses) for (const code of stepsAfter(c.code).flat()) expect(courseOf(code).check, code).toBeNull();
+  });
+});
+
+describe('reporting a wrong prerequisite', () => {
+  it('fills in the course, our rule and its source, for every course', () => {
+    for (const c of courses) {
+      const url = new URL(reportLink(c.code)), body = url.searchParams.get('body')!;
+      expect(url.origin + url.pathname).toBe('https://github.com/dannyc7765/course-planner/issues/new');
+      expect([...url.searchParams.keys()]).toEqual(['title', 'body']);
+      if (c.source) expect(body).toContain(c.source.url);
+      expect(body).toContain(c.check ?? (c.rule ? sayRule(c.rule) : 'None listed'));
+      expect(url.href.length).toBeLessThan(4000);
+    }
+    expect(new URL(reportLink('CS 350')).searchParams.get('title')).toBe('Wrong prerequisite: CS 350');
+    expect(new URL(reportLink('CS 350')).searchParams.get('body')).toContain('CS 253 and CS 255');
+  });
+});

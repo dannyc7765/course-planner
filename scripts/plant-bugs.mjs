@@ -1,10 +1,10 @@
-// Plants 12 bugs, one at a time, in separate copies of the code and reports which tests notice.
+// Plants bugs, one at a time, in separate copies of the code and reports which tests notice.
 // The working files are never touched. Copies live in .mutants/ and are removed at the end.
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 
-const P = 'src/lib/planner.ts', R = 'src/lib/rule.ts', S = 'src/lib/share.ts', D = 'src/data/courses.json';
+const P = 'src/lib/planner.ts', R = 'src/lib/rule.ts', S = 'src/lib/share.ts', D = 'src/data/courses.json', I = 'src/lib/report.ts';
 const BUGS = [
   ['AND is treated as OR when unlocking', P, "'all' in rule ? rule.all.every((r) => satisfied", "'all' in rule ? rule.all.some((r) => satisfied"],
   ['Missing list keeps finished courses', P, '.map((r) => missing(r, done)).filter((r) => r !== null)', '.filter((r) => r !== null)'],
@@ -17,6 +17,9 @@ const BUGS = [
   ['One course can fill two degree slots', P, 'const open = audit.find((a) => !a.course && a.slot.accepts(code));\n    if (open) open.course = code;', 'audit.filter((a) => !a.course && a.slot.accepts(code)).slice(0, 2).forEach((a) => (a.course = code));'],
   ['Mixed AND/OR without brackets is guessed', R, 'if (op && op !== next) bad(', 'if (op && op !== next && false) bad('],
   ['Share link drops the target course', S, 'if (s.target) q.push', 'if (s.target && s.plan === null) q.push'],
+  ['Unlock search hides the other courses needed', P, 'also: missing(courseOf(c).rule, new Set([code]))', 'also: null'],
+  ['Further steps repeat courses already shown', P, 'next.forEach((c) => seen.add(c));', 'next.slice(1).forEach((c) => seen.add(c));'],
+  ['Report link sends the course title instead of our rule', I, "c.rule ? sayRule(c.rule) : 'None listed'", "c.rule ? c.title : 'None listed'"],
   ['One prerequisite is wrong in the data (CS 442 needs CS 325)', D, null, (json) => { const d = JSON.parse(json); d.courses.find((c) => c.code === 'CS 442').rule = { course: 'CS 325' }; return JSON.stringify(d); }],
 ];
 
