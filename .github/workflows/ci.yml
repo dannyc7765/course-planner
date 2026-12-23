@@ -34,3 +34,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: playwright-traces, path: test-results, retention-days: 7 }
+  deploy:
+    # Publishes only from main, and only when every check above has passed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [logic, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_COUNT_URL: ${{ vars.VITE_COUNT_URL }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: publish
+        uses: actions/deploy-pages@v4
