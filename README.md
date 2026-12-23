@@ -6,6 +6,8 @@ Not run or endorsed by Emory University. Always confirm a plan with your advisor
 
 ![The prerequisite board with four completed courses](docs/board-light.png)
 
+**Use it:** https://dannyc7765.github.io/course-planner/
+
 ## What it does
 
 - Shows what you can take next, what is locked, and exactly what each locked course is missing.
@@ -32,7 +34,7 @@ An Oxford College course opens another course only when the official rule names 
 
 ## How it was checked
 
-A separate checker, with every rule typed by hand from the Atlas text, answers the same questions by trying possibilities one by one. The planner is compared with it on random course histories.
+A separate checker, with every rule written out a second time from the Atlas text instead of read by the parser, answers the same questions by trying possibilities one by one. The planner is compared with it on random course histories.
 
 | Measure | Result | Command |
 | --- | --- | --- |

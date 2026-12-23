@@ -4,21 +4,18 @@ Read this first in a new chat. Last updated 2026-12-23.
 
 ## State
 
-Built and tested locally. **Waiting for Danny's launch approval.** Nothing is public: no GitHub repo, no deployment, no counter account, no money spent.
+Launched 2026-12-23 with Danny's approval.
 
-## Needs Danny's yes, each separately
+- Site: https://dannyc7765.github.io/course-planner/
+- Repo: https://github.com/dannyc7765/course-planner
+- Every push to `main` runs all checks, then deploys only if they pass.
 
-1. Launch, after seeing the screenshots and the core prerequisite table.
-2. Creating the public GitHub repo (`dannyc7765`) and pushing.
-3. Deploying (planned: GitHub Pages, free).
-4. The usage counter. Planned: GoatCounter's free plan. Danny creates the account, then set the repo variable `VITE_COUNT_URL` to `https://<code>.goatcounter.com/count` for the build. Until then nothing is counted.
+## Still open
 
-## After approval
-
-- Add a Pages deploy workflow that runs only after CI passes. `vite.config.ts` already uses a relative base.
-- Confirm CI passes on GitHub (it has never run there), open the live site, confirm the counter gets one visit and one plan.
-- Add the live link to the README.
-- Give Danny: links and number table, four resume bullets, launch post, and the prep sheet in `private/` (git-ignored).
+- **Usage counting is off.** Danny creates a free GoatCounter account, then run `gh variable set VITE_COUNT_URL --body https://<code>.goatcounter.com/count` and re-run the workflow. Confirm one visit and one plan arrive.
+- Danny checks the core prerequisite table against Atlas by eye.
+- Test on a real phone and with a screen reader.
+- Run `npm run data:check` before each registration period.
 
 ## Decisions
 
