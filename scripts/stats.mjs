@@ -5,7 +5,7 @@ import { chromium } from '@playwright/test';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
 const json = async (f) => JSON.parse(await readFile(f, 'utf8'));
-const { courses, checked } = await json('src/data/courses.json');
+const { courses } = await json('src/data/courses.json'), status = await json('src/data/status.json');
 const n = (f) => courses.filter(f).length;
 const [brute, bugs, e2e] = await Promise.all(['reports/bruteforce.json', 'reports/planted-bugs.json', 'reports/e2e.json'].map(json));
 const files = await readdir('dist/assets');
@@ -54,7 +54,7 @@ await browser.close(); server.close();
 
 console.table({
   'Course records': courses.length, 'CS courses in the catalog': n((c) => c.kind === 'cs' && c.catalog),
-  'Records with a readable official rule': n((c) => !c.check), 'Marked check with your advisor': n((c) => c.check), 'Data checked': checked,
+  'Records with a readable official rule': n((c) => !c.check), 'Marked check with your advisor': n((c) => c.check), 'Catalog pages checked nightly': n((c) => c.catalog), 'Catalog checked': status.catalogChecked, 'Atlas read': status.atlasChecked,
   'Random histories compared': brute.histories, 'Course states compared': brute.courseStates, 'Missing-requirement checks': brute.missingChecks, 'Disagreements': brute.disagreements,
   'Planted bugs caught': `${bugs.caught} of ${bugs.planted}`,
   'Browser tests passed': e2e.stats.expected, 'Browser tests failed': e2e.stats.unexpected, 'Browser tests skipped': e2e.stats.skipped,

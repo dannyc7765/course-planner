@@ -5,7 +5,8 @@ export type ParseResult =
   | { ok: true; rule: Rule | null }
   | { ok: false; reason: string };
 
-const CODE = /\b(CS|MATH|ECON|PHYS|QTM|DATASCI|FIN)(_OX)?\s?(\d{3}[A-Z]{0,2})\b/g;
+// Any subject code, so other departments' rules can be read too. "or 171Z" is not a subject called OR.
+const CODE = /\b(?!AND\b|OR\b|AND\d|OR\d)([A-Z]{2,9}?)(_OX)?\s?(\d{3}[A-Z]{0,2})\b/g;
 
 /**
  * Turn an Atlas restriction sentence into an AND/OR tree.

@@ -25,7 +25,7 @@ export function decode(hash: string): Shared {
   const q = new URLSearchParams(hash.replace(/^#/, '').slice(0, 6000));
   const seen = new Set<string>();
   const terms = (q.get('plan') ?? '').split('~').slice(0, 24).flatMap((part) => {
-    const m = /^(Fall|Spring)(20\d\d):(.*)$/.exec(part);
+    const m = /^(Fall|Spring|Summer)(20\d\d):(.*)$/.exec(part);
     return m ? [{ term: `${m[1]} ${m[2]}`, courses: list(m[3]!, seen) }] : [];
   });
   return {

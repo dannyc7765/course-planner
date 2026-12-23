@@ -14,8 +14,8 @@
     "test:brute": "vitest run tests/bruteforce.test.ts",
     "test:mutants": "node scripts/plant-bugs.mjs",
     "test:e2e": "playwright test",
-    "data:build": "node scripts/build-data.mjs",
-    "data:check": "node scripts/build-data.mjs --check",
+    "data:check": "node scripts/nightly.mjs --dry-run",
+    "data:update": "node scripts/nightly.mjs",
     "stats": "node scripts/stats.mjs"
   },
   "dependencies": {

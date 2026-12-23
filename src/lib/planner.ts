@@ -4,7 +4,7 @@
  *   - a prerequisite must be finished before the course starts, never taken alongside it
  *   - an S grade satisfies a prerequisite
  */
-import { byCode, courseOf, courses } from './catalog';
+import { byCode, courseOf, courses, type Season } from './catalog';
 import { coursesIn, type Rule } from './rule';
 
 export type Done = ReadonlySet<string>;
@@ -171,15 +171,26 @@ export function auditDegree(degree: Degree, codes: Iterable<string>): { slot: Sl
 export interface Semester { term: string; courses: string[] }
 export type Plan = Semester[];
 
-export function nextTerm(term: string): string {
-  const [season, year] = term.split(' ') as [string, string];
-  return season === 'Fall' ? `Spring ${Number(year) + 1}` : `Fall ${year}`;
+const SEASONS: Season[] = ['Spring', 'Summer', 'Fall'];
+const place = (term: string) => { const [season, year] = term.split(' ') as [Season, string]; return Number(year) * 3 + SEASONS.indexOf(season); };
+const termAt = (n: number) => `${SEASONS[n % 3]} ${Math.floor(n / 3)}`;
+export const seasonOf = (term: string) => term.split(' ')[0] as Season;
+export const byTerm = (a: string, b: string) => place(a) - place(b);
+
+export function nextTerm(term: string, summers = false): string {
+  const next = termAt(place(term) + 1);
+  return !summers && seasonOf(next) === 'Summer' ? termAt(place(term) + 2) : next;
 }
 
-/** The one season a course was listed in across the checked terms, or null if both or neither. */
-export function onlySeason(code: string): string | null {
-  const seasons = new Set(courseOf(code).terms.map((t) => t.split(' ')[0]!));
-  return seasons.size === 1 ? [...seasons][0]! : null;
+/** Seasons with an official record: listed in Atlas then, or "typically offered" then in the catalog. */
+export function seasonsFor(code: string): Set<Season> {
+  const c = courseOf(code);
+  return new Set([...c.terms.map(seasonOf), ...(c.catalog?.offered ?? [])]);
+}
+/** No record at all proves nothing about fall or spring, but summer always needs one. */
+export function seasonFits(code: string, term: string): boolean {
+  const seasons = seasonsFor(code), season = seasonOf(term);
+  return seasons.has(season) || (seasons.size === 0 && season !== 'Summer');
 }
 
 /** Choose the courses still needed for a degree, each with everything it depends on. */
@@ -203,7 +214,7 @@ export function chooseCourses(degree: Degree, done: Done): Set<string> {
   throw new Error('Could not complete the degree');
 }
 
-export function draftPlan(degree: Degree, done: Done, start: string, perTerm = 3): Plan {
+export function draftPlan(degree: Degree, done: Done, start: string, perTerm = 3, summers = false): Plan {
   const left = chooseCourses(degree, done);
   const have = withCounterparts(done);
   const height = new Map<string, number>();
@@ -218,19 +229,24 @@ export function draftPlan(degree: Degree, done: Done, start: string, perTerm = 3
   left.forEach(heightOf);
 
   const plan: Plan = [];
-  for (let term = start; left.size; term = nextTerm(term)) {
-    const season = term.split(' ')[0];
+  for (let term = start; left.size; term = nextTerm(term, summers)) {
     const picks = [...left]
-      .filter((c) => satisfied(courseOf(c).rule, have) && (onlySeason(c) ?? season) === season)
+      .filter((c) => satisfied(courseOf(c).rule, have) && seasonFits(c, term))
       .sort((a, b) => height.get(b)! - height.get(a)! ||
-        Number(onlySeason(b) !== null) - Number(onlySeason(a) !== null) || a.slice(-4).localeCompare(b.slice(-4)))
+        Number(seasonsFor(b).size === 1) - Number(seasonsFor(a).size === 1) || a.slice(-4).localeCompare(b.slice(-4)))
       .slice(0, perTerm);
     picks.forEach((c) => left.delete(c));
     picks.forEach((c) => have.add(c));
-    plan.push({ term, courses: picks });
+    // A summer with nothing to take is simply a summer off.
+    if (picks.length || seasonOf(term) !== 'Summer') plan.push({ term, courses: picks });
     if (plan.length > 40) throw new Error('Plan did not finish');
   }
   return plan;
+}
+
+/** Put a semester in its place in the calendar. */
+export function addSemester(plan: Plan, term: string): Plan {
+  return plan.some((s) => s.term === term) ? plan : [...plan, { term, courses: [] }].sort((a, b) => byTerm(a.term, b.term));
 }
 
 export interface Warning {
@@ -255,8 +271,7 @@ export function checkPlan(plan: Plan, done: Done): Warning[] {
         const covered = satisfied(course.rule, withCounterparts(have));
         out.push({ term, course: code, kind: covered ? 'check' : 'prerequisite', missing: gap, sameTerm: coursesIn(gap).filter((c) => codes.includes(c)) });
       }
-      const season = onlySeason(code);
-      if (season && !term.startsWith(season)) out.push({ term, course: code, kind: 'season' });
+      if (!seasonFits(code, term)) out.push({ term, course: code, kind: 'season' });
     }
     codes.forEach((c) => have.add(c));
   }
@@ -270,12 +285,4 @@ export function moveCourse(plan: Plan, code: string, to: number): Plan {
   });
 }
 
-export const sayCode = (code: string) => (code.includes('_OX') ? `Oxford ${code.replace('_OX', '')}` : code);
-
-/** "CS 253 and (CS 224 or Oxford CS 224)" */
-export function sayRule(rule: Rule, nested = false): string {
-  if ('course' in rule) return sayCode(rule.course);
-  const parts = ('all' in rule ? rule.all : rule.any).map((r) => sayRule(r, true));
-  const text = 'all' in rule ? parts.join(' and ') : `${parts.slice(0, -1).join(', ')} or ${parts.at(-1)}`;
-  return nested ? `(${text})` : text;
-}
+export { sayCode, sayRule } from './say.ts';

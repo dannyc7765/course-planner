@@ -226,7 +226,7 @@ function checkDegree(degree: 'BA' | 'BS', done: Set<string>): number {
 
 /** A drafted plan must finish the degree, repeat nothing, respect the limit and never break a rule. */
 function checkDraft(degree: 'BA' | 'BS', done: Set<string>): number {
-  const plan = draftPlan(degree, done, pick(['Fall 2027', 'Spring 2028']), 3);
+  const plan = draftPlan(degree, done, pick(['Fall 2027', 'Spring 2028', 'Summer 2027']), 3, random() < 0.5);
   const credit = new Set([...done].flatMap((c) => [c, TWIN[c] ?? c]));
   const all = plan.flatMap((s) => s.courses);
   const say = `${degree} draft after [${[...done]}]: ${JSON.stringify(plan)}`;

@@ -100,6 +100,11 @@ main > section { padding-bottom: 3.5rem; }
 .rows li > div { flex: 1; min-width: 0; } .rows .mark { margin-top: .15rem; color: var(--dim); }
 .rows .mark.ready { color: var(--ink); } .rows p { font-size: .925rem; color: var(--dim); } .rows p b { color: var(--ink); }
 .code { font-weight: 750; }
+.semester { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: end; margin-top: .7rem; }
+.tick { display: flex; gap: .5rem; align-items: center; min-height: 2.5rem; cursor: pointer; }
+.tick input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--main); }
+.rows .listed, .rows .listed b { color: var(--ink); }
+.top .checked { font-size: .875rem; }
 .unsure { margin-top: .8rem; border-top: 1px solid var(--line); }
 summary { cursor: pointer; font-weight: 700; padding: .5rem 0; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; font-size: .875rem; font-weight: 600; justify-items: start; }

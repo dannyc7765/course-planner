@@ -1,12 +1,35 @@
 {
- "checked": "2026-12-23",
- "termsChecked": [
-  "Spring 2027",
-  "Fall 2026",
-  "Spring 2026",
-  "Fall 2025",
-  "Spring 2025",
-  "Fall 2024"
+ "terms": [
+  {
+   "code": "5271",
+   "name": "Spring 2027",
+   "open": true
+  },
+  {
+   "code": "5269",
+   "name": "Fall 2026",
+   "open": true
+  },
+  {
+   "code": "5261",
+   "name": "Spring 2026",
+   "open": false
+  },
+  {
+   "code": "5259",
+   "name": "Fall 2025",
+   "open": false
+  },
+  {
+   "code": "5251",
+   "name": "Spring 2025",
+   "open": false
+  },
+  {
+   "code": "5249",
+   "name": "Fall 2024",
+   "open": false
+  }
  ],
  "courses": [
   {
@@ -33,7 +56,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20110&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0207261",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0207261",
+    "title": "Computer Science Fundamentals",
+    "credits": 3,
+    "ruleId": null,
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -55,7 +85,17 @@
     "name": "Course Atlas, Spring 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20130R&srcdb=5261"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0227901",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0227901",
+    "title": "Selected Programming Languages",
+    "credits": 2,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -82,7 +122,18 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20170&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047161",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047161",
+    "title": "Introduction To Computer Science I",
+    "credits": 4,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring",
+     "Summer"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -118,7 +169,18 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20171&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0208521",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0208521",
+    "title": "Introduction to Computer Science II",
+    "credits": 3,
+    "ruleId": "000458",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring",
+     "Summer"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -128,7 +190,7 @@
    "kind": "cs",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -152,7 +214,14 @@
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0253271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0253271",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0253271",
+    "title": "Topics in Computer Science",
+    "credits": 1,
+    "ruleId": null,
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -175,7 +244,16 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20190&srcdb=5269"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0213901",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0213901",
+    "title": "Fresh Seminar:Computer Science",
+    "credits": 3,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -234,7 +312,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20211&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0264341",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0264341",
+    "title": "Introduction to Artificial Intelligence",
+    "credits": 3,
+    "ruleId": "002493",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -284,7 +369,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20224&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047131",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047131",
+    "title": "Foundations of Computer Science",
+    "credits": 3,
+    "ruleId": "001654",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -323,7 +418,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20253&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047311",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047311",
+    "title": "Data Structures and Algorithms",
+    "credits": 3,
+    "ruleId": "000461",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -362,7 +467,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20255&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047321",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047321",
+    "title": "Computer Architecture/Machine Level Programming",
+    "credits": 3,
+    "ruleId": "000460",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -382,7 +497,14 @@
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0248041"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0248041",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0248041",
+    "title": "Topics in Computer Science",
+    "credits": 4,
+    "ruleId": null,
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -426,7 +548,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20312&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0264351",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0264351",
+    "title": "Computing, AI, Ethics, and Soc",
+    "credits": 3,
+    "ruleId": "002985",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -481,7 +612,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20323&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0264361",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0264361",
+    "title": "Machine Learning Applications",
+    "credits": 3,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -524,7 +664,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20325&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047491",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047491",
+    "title": "Artificial Intelligence",
+    "credits": 3,
+    "ruleId": "000738",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -587,7 +736,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20326&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0254431",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0254431",
+    "title": "Analysis of Algorithms",
+    "credits": 3,
+    "ruleId": "001655",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -623,7 +779,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20329&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0247231",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0247231",
+    "title": "Computational Linguistics",
+    "credits": 3,
+    "ruleId": "000460",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -689,7 +854,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20334&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0254441",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0254441",
+    "title": "Machine Learning",
+    "credits": 3,
+    "ruleId": "001936",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -725,7 +897,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20350&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047371",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047371",
+    "title": "Systems Programming",
+    "credits": 3,
+    "ruleId": "001676",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -756,7 +937,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20355&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047391",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047391",
+    "title": "Advanced Computer Architecture",
+    "credits": 3,
+    "ruleId": "001657",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -785,7 +975,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20370&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047402",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047402",
+    "title": "Computer Science Practicum",
+    "credits": 3,
+    "ruleId": "001671",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -798,14 +997,23 @@
    "kind": "cs",
    "listed": true,
    "rule": null,
-   "check": "It has no listing in the six Atlas terms checked, so its rule could not be read.",
+   "check": "It has no listing in the Atlas terms checked, so its rule could not be read.",
    "consent": false,
    "terms": [],
    "source": {
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0265331"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0265331",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0265331",
+    "title": "Research Practicum in AI",
+    "credits": 3,
+    "ruleId": "002648",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -839,7 +1047,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20371W&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0265341",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0265341",
+    "title": "Research Practicum in AI",
+    "credits": 4,
+    "ruleId": "002648",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -852,14 +1069,23 @@
    "kind": "cs",
    "listed": true,
    "rule": null,
-   "check": "It has no listing in the six Atlas terms checked, so its rule could not be read.",
+   "check": "It has no listing in the Atlas terms checked, so its rule could not be read.",
    "consent": false,
    "terms": [],
    "source": {
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0047431"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047431",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047431",
+    "title": "Independent Software Development",
+    "credits": 3,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -888,7 +1114,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20377&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047471",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047471",
+    "title": "Database Systems",
+    "credits": 3,
+    "ruleId": "001672",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -914,7 +1150,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20385&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0248051",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0248051",
+    "title": "Topics in Computer Science",
+    "credits": 4,
+    "ruleId": null,
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -940,7 +1183,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20424&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047441",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047441",
+    "title": "Theory of Computing",
+    "credits": 3,
+    "ruleId": "001674",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -953,14 +1205,21 @@
    "kind": "cs",
    "listed": true,
    "rule": null,
-   "check": "It has no listing in the six Atlas terms checked, so its rule could not be read.",
+   "check": "It has no listing in the Atlas terms checked, so its rule could not be read.",
    "consent": false,
    "terms": [],
    "source": {
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0047521"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047521",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047521",
+    "title": "Programming Languages",
+    "credits": 3,
+    "ruleId": "001675",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -973,14 +1232,23 @@
    "kind": "cs",
    "listed": true,
    "rule": null,
-   "check": "It has no listing in the six Atlas terms checked, so its rule could not be read.",
+   "check": "It has no listing in the Atlas terms checked, so its rule could not be read.",
    "consent": false,
    "terms": [],
    "source": {
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0260901"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0260901",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0260901",
+    "title": "Structure of Info.Networks",
+    "credits": 3,
+    "ruleId": "002153",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1013,7 +1281,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20441&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0265141",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0265141",
+    "title": "Information Visualization",
+    "credits": 3,
+    "ruleId": "002638",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1037,7 +1314,16 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20442&srcdb=5269"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0268291",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0268291",
+    "title": "Computer Vision",
+    "credits": 3,
+    "ruleId": "002980",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1063,7 +1349,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20443&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0268301",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0268301",
+    "title": "Text Processing with Neural Networks",
+    "credits": 3,
+    "ruleId": "002981",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1088,7 +1383,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20444&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0268311",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0268311",
+    "title": "Deep Learning",
+    "credits": 3,
+    "ruleId": "002982",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1114,7 +1418,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20452&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047451",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047451",
+    "title": "Operating Systems",
+    "credits": 3,
+    "ruleId": "001677",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1127,14 +1440,21 @@
    "kind": "cs",
    "listed": true,
    "rule": null,
-   "check": "It has no listing in the six Atlas terms checked, so its rule could not be read.",
+   "check": "It has no listing in the Atlas terms checked, so its rule could not be read.",
    "consent": false,
    "terms": [],
    "source": {
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0248061"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0248061",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0248061",
+    "title": "Computer Security",
+    "credits": 3,
+    "ruleId": "001678",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1158,7 +1478,16 @@
     "name": "Course Atlas, Spring 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20455&srcdb=5261"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0208531",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0208531",
+    "title": "Intro to Computer Networking",
+    "credits": 3,
+    "ruleId": "001679",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1182,7 +1511,16 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20456&srcdb=5269"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0047461",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0047461",
+    "title": "Compiler Construction",
+    "credits": 4,
+    "ruleId": "001680",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1242,7 +1580,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20463&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0260952",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0260952",
+    "title": "Quantum Computing and Information",
+    "credits": 3,
+    "ruleId": "002159",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1278,7 +1625,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20470&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0218611",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0218611",
+    "title": "Data Mining",
+    "credits": 3,
+    "ruleId": "001673",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1310,7 +1666,14 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20480&srcdb=5269"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0259202",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0259202",
+    "title": "Computing Methods in Economics",
+    "credits": 3,
+    "ruleId": "001976",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1337,7 +1700,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20485&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0239381",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0239381",
+    "title": "Topics in Computer Science",
+    "credits": 4,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1357,7 +1729,14 @@
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0203391"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0203391",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0203391",
+    "title": "Topics in Computer Science",
+    "credits": 5,
+    "ruleId": null,
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1384,7 +1763,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20495A&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0233921",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0233921",
+    "title": "Honors",
+    "credits": 4,
+    "ruleId": null,
+    "consent": true,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1410,7 +1796,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=CS%20495BW&srcdb=5271"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0208541",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0208541",
+    "title": "Honors",
+    "credits": 8,
+    "ruleId": null,
+    "consent": true,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1436,7 +1831,17 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=CS%20497R&srcdb=5269"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0208551",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0208551",
+    "title": "Directed Research",
+    "credits": 4,
+    "ruleId": null,
+    "consent": true,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1459,7 +1864,14 @@
     "name": "Course Atlas, Spring 2025",
     "url": "https://atlas.emory.edu/?keyword=CS%20498R&srcdb=5251"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0258761",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0258761",
+    "title": "Directed Reading",
+    "credits": 4,
+    "ruleId": null,
+    "consent": true,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1479,7 +1891,14 @@
     "name": "Emory College Catalog",
     "url": "https://college.catalog.emory.edu/courses/0258771"
    },
-   "catalog": "https://college.catalog.emory.edu/courses/0258771",
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0258771",
+    "title": "Independent Research",
+    "credits": 4,
+    "ruleId": null,
+    "consent": true,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1506,7 +1925,18 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20111&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0075911",
+    "title": "Calculus I",
+    "credits": 3,
+    "ruleId": "000487",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring",
+     "Summer"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1516,7 +1946,7 @@
    "kind": "math",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -1565,7 +1995,18 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20112&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0075941",
+    "title": "Calculus II",
+    "credits": 3,
+    "ruleId": "000468",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring",
+     "Summer"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1575,7 +2016,7 @@
    "kind": "math",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -1603,7 +2044,16 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=MATH%20112Z&srcdb=5269"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0075971",
+    "title": "Calculus II",
+    "credits": 3,
+    "ruleId": "000746",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1613,7 +2063,7 @@
    "kind": "math",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -1627,7 +2077,7 @@
    "kind": "math",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -1657,7 +2107,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20170&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0268061",
+    "title": "Intro.Scientific Computing",
+    "credits": 4,
+    "ruleId": null,
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1696,7 +2156,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20210&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076161",
+    "title": "Advanced Calculus for Data Sciences",
+    "credits": 4,
+    "ruleId": "001698",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1738,7 +2205,18 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20211&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076171",
+    "title": "Advanced Calculus (Multivariable)",
+    "credits": 3,
+    "ruleId": "002013",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring",
+     "Summer"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1777,7 +2255,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20212&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076191",
+    "title": "Differential Equations",
+    "credits": 3,
+    "ruleId": "000736",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1822,7 +2310,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20221&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076241",
+    "title": "Linear Algebra",
+    "credits": 4,
+    "ruleId": "001699",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1849,7 +2347,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20250&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076452",
+    "title": "Foundations of Mathematics",
+    "credits": 3,
+    "ruleId": "000471",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1873,7 +2381,16 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=MATH%20275&srcdb=5269"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0244021",
+    "title": "Honors Linear Algebra",
+    "credits": 4,
+    "ruleId": "000747",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1899,7 +2416,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20276&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0244031",
+    "title": "Honors Vector Calculus",
+    "credits": 4,
+    "ruleId": "001852",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1958,7 +2484,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20315&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076681",
+    "title": "Numerical Analysis",
+    "credits": 4,
+    "ruleId": "000472",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -1997,7 +2533,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20321&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076711",
+    "title": "Abstract Vector Spaces",
+    "credits": 3,
+    "ruleId": "000704",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -2056,7 +2601,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20346&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076851",
+    "title": "Linear Optimization",
+    "credits": 3,
+    "ruleId": "000472",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -2127,7 +2682,14 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20347&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0248071",
+    "title": "Non-Linear Optimization",
+    "credits": 3,
+    "ruleId": "001939",
+    "consent": false,
+    "offered": []
+   },
    "checked": "2026-12-23"
   },
   {
@@ -2196,7 +2758,17 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20351&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0138481",
+    "title": "Partial Differential Equations",
+    "credits": 3,
+    "ruleId": "000706",
+    "consent": false,
+    "offered": [
+     "Fall",
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -2241,7 +2813,16 @@
     "name": "Course Atlas, Fall 2026",
     "url": "https://atlas.emory.edu/?keyword=MATH%20361&srcdb=5269"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076881",
+    "title": "Mathematical Statistics I",
+    "credits": 3,
+    "ruleId": "001700",
+    "consent": false,
+    "offered": [
+     "Fall"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -2267,7 +2848,16 @@
     "name": "Course Atlas, Spring 2027",
     "url": "https://atlas.emory.edu/?keyword=MATH%20362&srcdb=5271"
    },
-   "catalog": null,
+   "catalog": {
+    "url": "https://college.catalog.emory.edu/courses/0076901",
+    "title": "Mathematical Statistics II",
+    "credits": 3,
+    "ruleId": "000482",
+    "consent": false,
+    "offered": [
+     "Spring"
+    ]
+   },
    "checked": "2026-12-23"
   },
   {
@@ -2463,7 +3053,7 @@
    "kind": "oxford",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -2477,7 +3067,7 @@
    "kind": "oxford",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -2671,7 +3261,7 @@
    "kind": "oxford",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,
@@ -2736,7 +3326,7 @@
    "kind": "other",
    "listed": false,
    "rule": null,
-   "check": "An official rule names this course, but it has no listing in the six Atlas terms checked.",
+   "check": "An official rule names this course, but it has no listing in the Atlas terms checked.",
    "consent": false,
    "terms": [],
    "source": null,

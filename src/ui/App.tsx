@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { checkedOn, courseOf, courses, termsChecked, type Course, type Kind } from '../lib/catalog';
-import { count, counting } from '../lib/count';
+import { atlasChecked, atlasLink, catalogChecked, courseOf, courses, openTerms, terms, type Course, type Kind, type Term } from '../lib/catalog';
+import { count, counting, excluded } from '../lib/count';
 import { counterpart, draftPlan, missing, sayCode, sayRule, shortestPath, stateOf, unlockedBy, withCounterparts, type Degree, type Plan } from '../lib/planner';
 import type { Rule } from '../lib/rule';
 import { decode, encode } from '../lib/share';
@@ -20,6 +20,8 @@ export function App() {
   const [degree, setDegree] = useState<Degree>(first.degree);
   const [plan, setPlan] = useState<Plan | null>(first.plan);
   const [selected, setSelected] = useState<string | null>(null);
+  const [termName, setTermName] = useState(openTerms[0]?.name ?? '');
+  const [onlyListed, setOnlyListed] = useState(false);
   const [said, setSaid] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -52,13 +54,16 @@ export function App() {
     try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 2500); }
     catch { prompt('Copy this link', location.href); }
   }
-  function draft(start: string, perTerm: number) {
-    setPlan(draftPlan(degree, done, start, perTerm));
+  function draft(start: string, perTerm: number, summers: boolean) {
+    setPlan(draftPlan(degree, done, start, perTerm, summers));
     count('plan-created');
   }
 
   const open = LISTED.filter((c) => (c.kind === 'cs' || c.kind === 'math') && !credit.has(c.code)).map((c) => ({ c, state: stateOf(c.code, done) }));
-  const ready = open.filter((o) => o.state === 'ready'), locked = open.filter((o) => o.state === 'locked'), unsure = open.filter((o) => o.state === 'check');
+  const term = openTerms.find((t) => t.name === termName) ?? null;
+  const allReady = open.filter((o) => o.state === 'ready');
+  const ready = term && onlyListed ? allReady.filter((o) => o.c.terms.includes(term.name)) : allReady;
+  const locked = open.filter((o) => o.state === 'locked'), unsure = open.filter((o) => o.state === 'check');
 
   return (
     <>
@@ -67,6 +72,7 @@ export function App() {
         <div>
           <h1>Switchboard</h1>
           <p>Unofficial Emory CS course planner. Not run or endorsed by Emory University.</p>
+          <p className="checked">Last checked {day(catalogChecked < atlasChecked ? catalogChecked : atlasChecked)}{catalogChecked !== atlasChecked && ` (catalog ${day(catalogChecked)})`}</p>
         </div>
         <div className="actions no-print">
           <button type="button" onClick={share}>{copied ? 'Link copied' : 'Copy share link'}</button>
@@ -96,10 +102,19 @@ export function App() {
         <section id="next" tabIndex={-1} aria-labelledby="next-title" className="split">
           <div>
             <h2 id="next-title">You can take next <span className="count">{ready.length}</span></h2>
+            <div className="semester no-print">
+              <label className="field">Semester
+                <select value={termName} onChange={(e) => setTermName(e.target.value)}>
+                  {openTerms.map((t) => <option key={t.code}>{t.name}</option>)}
+                  <option value="">Any</option>
+                </select>
+              </label>
+              {term && <label className="tick"><input type="checkbox" checked={onlyListed} onChange={(e) => setOnlyListed(e.target.checked)} />Only courses listed for {term.name}</label>}
+            </div>
             <ul className="rows">
-              {ready.map(({ c }) => <Row key={c.code} c={c} state="ready" onToggle={toggle}>{c.rule ? null : 'No prerequisite listed'}</Row>)}
+              {ready.map(({ c }) => <Row key={c.code} c={c} state="ready" onToggle={toggle} term={term}>{c.rule ? null : 'No prerequisite listed'}</Row>)}
             </ul>
-            <p className="note">This means you meet the listed prerequisites. It does not mean the course is offered in a given term.</p>
+            <p className="note">You meet the listed prerequisites for these. “Listed for” means Atlas showed the course for that semester on {day(atlasChecked)}. Sections and seats change, so check Atlas before you plan around one.</p>
           </div>
           <div>
             <h2>Locked <span className="count">{locked.length}</span></h2>
@@ -147,11 +162,19 @@ export function App() {
 
 const Gap = ({ rule }: { rule: Rule }) => <><b>{'any' in rule ? 'Missing one of:' : 'Missing:'}</b> {sayRule(rule)}</>;
 
-function Row({ c, state, onToggle, children }: { c: Course; state: 'ready' | 'locked' | 'check'; onToggle: (code: string) => void; children: React.ReactNode }) {
+const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+/** Shown only when Atlas lists the course for that semester. Silence otherwise: absence is not proof. */
+function Listed({ c, term }: { c: Course; term: Term }) {
+  if (!c.terms.includes(term.name)) return null;
+  return <p className="listed"><b>Listed for {term.name}.</b> <a href={atlasLink(c.code, term)} target="_blank" rel="noreferrer">Sections and open seats in Atlas<span className="sr"> for {c.code}, {term.name}</span></a></p>;
+}
+
+function Row({ c, state, onToggle, term, children }: { term?: Term | null; c: Course; state: 'ready' | 'locked' | 'check'; onToggle: (code: string) => void; children: React.ReactNode }) {
   return (
     <li>
       <Mark state={state} />
-      <div><span className="code">{c.code}</span> {c.title} <span className="dim">{credits(c)}</span>{children && <p>{children}</p>}</div>
+      <div><span className="code">{c.code}</span> {c.title} <span className="dim">{credits(c)}</span>{children && <p>{children}</p>}{term && <Listed c={c} term={term} />}</div>
       <button type="button" className="quiet no-print" aria-label={`Mark done: ${c.code}`} onClick={() => onToggle(c.code)}>Mark done</button>
     </li>
   );
@@ -216,23 +239,25 @@ function Details({ code, done, credit, onToggle, onTarget, onClose }: { code: st
       <div>
         <h4>{done.has(code) || via ? 'Named in the rules for' : 'Finishing it now unlocks'}</h4>
         <p>{done.has(code) || via ? (byList(courses.filter((x) => JSON.stringify(x.rule).includes(`"${code}"`)).map((x) => x.code)) || 'No other course.') : opens.length ? byList(opens) : 'Nothing on its own.'}</p>
-        <p className="dim">{c.terms.length ? `Listed in Atlas: ${c.terms.join(', ')}` : ''}</p>
+        {openTerms.map((t) => <Listed key={t.code} c={c} term={t} />)}
+        {c.catalog && c.catalog.offered.length > 0 && <p className="dim">Catalog: typically {c.catalog.offered.join(', ')}</p>}
       </div>
     </div>
   );
 }
 
 function SourceLinks({ c }: { c: Course }) {
-  return <p className="dim">{c.source && <a href={c.source.url} target="_blank" rel="noreferrer">{c.source.name}</a>}{c.catalog && c.catalog !== c.source?.url && <>, <a href={c.catalog} target="_blank" rel="noreferrer">Catalog</a></>}, checked {c.checked}</p>;
+  return <p className="dim">{c.source && <a href={c.source.url} target="_blank" rel="noreferrer">{c.source.name}</a>}{c.catalog && c.catalog.url !== c.source?.url && <>, <a href={c.catalog.url} target="_blank" rel="noreferrer">Catalog</a></>}, read {c.checked}</p>;
 }
 
 function Sources() {
   return (
     <section className="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Where this comes from</h2>
-      <p>Prerequisites come from the public <a href="https://atlas.emory.edu/">Course Atlas</a> and <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>, checked {checkedOn} across {termsChecked.at(-1)} to {termsChecked[0]}. Where a rule is missing or unclear, the course says “check with your advisor”.</p>
+      <p>Prerequisites come from the public <a href="https://atlas.emory.edu/">Course Atlas</a> and <a href="https://college.catalog.emory.edu/">Emory College Catalog</a>, covering {terms.at(-1)!.name} to {terms[0]!.name}. Where a rule is missing or unclear, the course says “check with your advisor”.</p>
+      <p><b>Last checked:</b> catalog {day(catalogChecked)}, Atlas {day(atlasChecked)}. Titles, credits, usual semesters and prerequisite rule numbers are compared with the catalog every night. If anything important changes, the site keeps the old data until a person has reviewed it.</p>
       <p>The <a href="https://computerscience.emory.edu/undergraduate/faqs.html">CS department FAQ</a> says a prerequisite must be finished before the next course starts, not taken alongside it, and that an S grade satisfies a prerequisite. Courses that count toward the degree still need a letter grade.</p>
-      <p>Your courses stay in this page’s address and are never sent to a server. The site sets no cookies.{counting && ' It counts page visits and plans created, without your courses or anything that identifies you.'} Always confirm your plan with your advisor and Degree Tracker.</p>
+      <p>Your courses stay in this page’s address and are never sent to a server. The site sets no cookies.{counting && ' It counts page visits and plans created, without your courses or anything that identifies you.'}{counting && excluded && ' This browser is not counted.'} Always confirm your plan with your advisor and Degree Tracker.</p>
       <details className="no-print">
         <summary>All prerequisites and sources</summary>
         <div className="table" tabIndex={0} role="region" aria-label="All prerequisites and sources">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { byCode, courseOf, courses } from '../src/lib/catalog';
-import { auditDegree, checkPlan, chooseCourses, DEGREES, draftPlan, missing, moveCourse, nextTerm, onlySeason, sayRule, shortestPath, stateOf, unlockedBy, type Degree } from '../src/lib/planner';
+import { addSemester, auditDegree, checkPlan, chooseCourses, DEGREES, draftPlan, missing, moveCourse, nextTerm, sayRule, seasonFits, seasonsFor, shortestPath, stateOf, unlockedBy, type Degree } from '../src/lib/planner';
 import { coursesIn, parseRule } from '../src/lib/rule';
 import { decode, encode } from '../src/lib/share';
 
@@ -138,15 +138,31 @@ describe('semester plans', () => {
   });
   it('warns about repeats and single-season listings', () => {
     expect(checkPlan([{ term: 'Fall 2027', courses: ['CS 170'] }], set('CS 170'))).toMatchObject([{ kind: 'repeat' }]);
-    expect(onlySeason('CS 452')).toBe('Spring');
+    expect([...seasonsFor('CS 452')]).toEqual(['Spring']);
     expect(checkPlan([{ term: 'Fall 2027', courses: ['CS 452'] }], set('CS 350'))).toMatchObject([{ kind: 'season' }]);
   });
   it('steps through terms', () => { expect(nextTerm('Fall 2027')).toBe('Spring 2028'); expect(nextTerm('Spring 2028')).toBe('Fall 2028'); });
+  it('includes summers only when asked', () => {
+    expect(nextTerm('Spring 2028', true)).toBe('Summer 2028');
+    expect(nextTerm('Summer 2028', true)).toBe('Fall 2028');
+    expect(nextTerm('Summer 2028')).toBe('Fall 2028');
+    expect(addSemester([{ term: 'Fall 2028', courses: [] }, { term: 'Spring 2028', courses: [] }], 'Summer 2028').map((s) => s.term)).toEqual(['Spring 2028', 'Summer 2028', 'Fall 2028']);
+  });
+  it('puts a course in summer only with an official summer record', () => {
+    expect(seasonFits('CS 170', 'Summer 2027')).toBe(true);
+    expect(seasonFits('CS 253', 'Summer 2027')).toBe(false);
+    for (const degree of ['BA', 'BS'] as const) {
+      const plan = draftPlan(degree, set(), 'Summer 2027', 3, true);
+      expect(checkPlan(plan, set())).toEqual([]);
+      expect(plan[0]).toMatchObject({ term: 'Summer 2027' });
+      expect(plan[0]!.courses).toContain('CS 170');
+    }
+  });
 });
 
 describe('share links', () => {
   it('survive a round trip', () => {
-    const state = { done: ['CS 170', 'CS_OX 171', 'MATH 112Z'], target: 'CS 371W', degree: 'BA' as const, plan: [{ term: 'Fall 2027', courses: ['CS 253'] }, { term: 'Spring 2028', courses: [] }] };
+    const state = { done: ['CS 170', 'CS_OX 171', 'MATH 112Z'], target: 'CS 371W', degree: 'BA' as const, plan: [{ term: 'Fall 2027', courses: ['CS 253'] }, { term: 'Summer 2028', courses: ['CS 171'] }] };
     expect(decode(`#${encode(state)}`)).toEqual(state);
   });
   it('ignore junk, unknown courses and duplicates', () => {
