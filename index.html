@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Switchboard: unofficial Emory CS course planner</title>
+    <meta name="description" content="Mark the Emory CS courses you have finished and see what you can take next, what is locked and why. Unofficial, free, no account." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script>
+      try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Shown until the app loads, so the page never opens blank. React replaces it. -->
+      <header class="top"><div><h1>Switchboard</h1><p>Unofficial Emory CS course planner. Not run or endorsed by Emory University.</p></div></header>
+      <main><section class="console"><div class="picker"></div><div class="panel shell"><h2>Mark what you’ve finished. The board lights what’s next.</h2></div></section></main>
+    </div>
+    <noscript>Switchboard needs JavaScript to work out what you can take next.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

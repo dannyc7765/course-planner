@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { byCode, courses } from '../src/lib/catalog';
-import { auditDegree, checkPlan, missing, shortestPath, stateOf, type Plan } from '../src/lib/planner';
+import { auditDegree, checkPlan, draftPlan, missing, shortestPath, stateOf, type Plan } from '../src/lib/planner';
 import { coursesIn } from '../src/lib/rule';
 
 type Has = (code: string) => boolean;
@@ -103,7 +103,7 @@ describe(`brute-force comparison (${HISTORIES} histories, seed ${SEED})`, () => 
   });
 
   it('agrees on every course, every missing requirement, a shortest path and a plan', () => {
-    let degrees = 0, states = 0, gaps = 0, paths = 0, plans = 0;
+    let drafts = 0, emptyTerms = 0, degrees = 0, states = 0, gaps = 0, paths = 0, plans = 0;
     const targets = Object.keys(HAND).filter((c) => /^(CS|MATH) /.test(c));
     for (let i = 0; i < HISTORIES; i++) {
       const list = history(i);
@@ -135,9 +135,10 @@ describe(`brute-force comparison (${HISTORIES} histories, seed ${SEED})`, () => 
       paths += checkPath(pick(targets), done);
       plans += checkRandomPlan(done);
       degrees += checkDegree(i % 2 ? 'BA' : 'BS', done);
+      if (i % 10 === 1) { emptyTerms += checkDraft(i % 20 === 1 ? 'BA' : 'BS', done); drafts++; }
     }
     mkdirSync('reports', { recursive: true });
-    writeFileSync('reports/bruteforce.json', `${JSON.stringify({ histories: HISTORIES, seed: SEED, courseStates: states, missingChecks: gaps, shortestPaths: paths, plans, degreeAudits: degrees, disagreements: 0 }, null, 1)}\n`);
+    writeFileSync('reports/bruteforce.json', `${JSON.stringify({ histories: HISTORIES, seed: SEED, courseStates: states, missingChecks: gaps, shortestPaths: paths, plans, degreeAudits: degrees, drafts, emptyTerms, disagreements: 0 }, null, 1)}\n`);
     expect(paths).toBe(HISTORIES);
   }, 240_000);
 });
@@ -221,4 +222,20 @@ function checkDegree(degree: 'BA' | 'BS', done: Set<string>): number {
   const got = auditDegree(degree, owned).filter((s) => s.course).length;
   if (got !== want) throw new Error(`${degree} audit fills ${got} slots, best is ${want}: ${[...owned]}`);
   return 1;
+}
+
+/** A drafted plan must finish the degree, repeat nothing, respect the limit and never break a rule. */
+function checkDraft(degree: 'BA' | 'BS', done: Set<string>): number {
+  const plan = draftPlan(degree, done, pick(['Fall 2027', 'Spring 2028']), 3);
+  const credit = new Set([...done].flatMap((c) => [c, TWIN[c] ?? c]));
+  const all = plan.flatMap((s) => s.courses);
+  const say = `${degree} draft after [${[...done]}]: ${JSON.stringify(plan)}`;
+  if (new Set(all).size !== all.length || all.some((c) => credit.has(c))) throw new Error(`Repeated course. ${say}`);
+  if (auditDegree(degree, [...done, ...all]).some((s) => !s.course)) throw new Error(`Unfilled requirement. ${say}`);
+  for (const s of plan) {
+    if (s.courses.length > 3) throw new Error(`Too many courses. ${say}`);
+    for (const c of s.courses) if (HAND[c] && !HAND[c]((x) => credit.has(x))) throw new Error(`${c} is too early. ${say}`);
+    s.courses.forEach((c) => credit.add(c));
+  }
+  return plan.filter((s) => !s.courses.length).length;
 }

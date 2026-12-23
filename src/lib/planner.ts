@@ -196,7 +196,7 @@ export function chooseCourses(degree: Degree, done: Done): Set<string> {
       .map((c) => ({ c, path: shortestPath(c.code, have) }))
       .sort((a, b) =>
         a.path.unverified.length - b.path.unverified.length || a.path.courses.length - b.path.courses.length ||
-        b.c.terms.length - a.c.terms.length || a.c.code.localeCompare(b.c.code));
+        Number(a.c.kind === 'math') - Number(b.c.kind === 'math') || b.c.terms.length - a.c.terms.length || a.c.code.localeCompare(b.c.code));
     if (!options[0]) throw new Error(`Nothing fits ${open.slot.label}`);
     add(options[0].path);
   }
@@ -222,7 +222,8 @@ export function draftPlan(degree: Degree, done: Done, start: string, perTerm = 3
     const season = term.split(' ')[0];
     const picks = [...left]
       .filter((c) => satisfied(courseOf(c).rule, have) && (onlySeason(c) ?? season) === season)
-      .sort((a, b) => height.get(b)! - height.get(a)! || a.slice(-4).localeCompare(b.slice(-4)))
+      .sort((a, b) => height.get(b)! - height.get(a)! ||
+        Number(onlySeason(b) !== null) - Number(onlySeason(a) !== null) || a.slice(-4).localeCompare(b.slice(-4)))
       .slice(0, perTerm);
     picks.forEach((c) => left.delete(c));
     picks.forEach((c) => have.add(c));
@@ -269,10 +270,12 @@ export function moveCourse(plan: Plan, code: string, to: number): Plan {
   });
 }
 
-/** "CS 224 and one of CS 325 or CS 334" */
+export const sayCode = (code: string) => (code.includes('_OX') ? `Oxford ${code.replace('_OX', '')}` : code);
+
+/** "CS 253 and (CS 224 or Oxford CS 224)" */
 export function sayRule(rule: Rule, nested = false): string {
-  if ('course' in rule) return rule.course.replace('_OX', ' (Oxford)').replace(/^(\w+) \(Oxford\) (.*)$/, '$1 $2 (Oxford)');
-  if ('any' in rule) return `one of ${rule.any.map((r) => sayRule(r, true)).join(' or ')}`;
-  const text = rule.all.map((r) => sayRule(r, true)).join(', and ');
+  if ('course' in rule) return sayCode(rule.course);
+  const parts = ('all' in rule ? rule.all : rule.any).map((r) => sayRule(r, true));
+  const text = 'all' in rule ? parts.join(' and ') : `${parts.slice(0, -1).join(', ')} or ${parts.at(-1)}`;
   return nested ? `(${text})` : text;
 }

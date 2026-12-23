@@ -4,6 +4,7 @@
  */
 export type CountEvent = 'visit' | 'plan-created';
 const endpoint: string = import.meta.env.VITE_COUNT_URL ?? '';
+export const counting = endpoint !== '';
 const sent = new Set<CountEvent>();
 
 export function count(event: CountEvent): void {

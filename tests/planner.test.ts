@@ -61,7 +61,7 @@ describe('what can I take', () => {
     expect(missing(courseOf('CS 350').rule, set('CS 253'))).toEqual({ course: 'CS 255' });
     expect(missing(courseOf('CS 224').rule, set('CS 170'))).toEqual({ any: [{ course: 'MATH 111' }, { course: 'MATH_OX 111' }] });
     expect(missing(courseOf('CS 224').rule, set('CS 170', 'MATH 111'))).toBeNull();
-    expect(sayRule(missing(courseOf('CS 224').rule, set())!)).toBe('one of CS 170 or CS 170 (Oxford), and one of MATH 111 or MATH 111 (Oxford)');
+    expect(sayRule(missing(courseOf('CS 224').rule, set())!)).toBe('(CS 170 or Oxford CS 170) and (MATH 111 or Oxford MATH 111)');
   });
   it('does not assume an Oxford course counts where the rule does not name it', () => {
     expect(stateOf('CS 315', set('CS_OX 253'))).toBe('ready');
