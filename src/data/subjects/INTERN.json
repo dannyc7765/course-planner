@@ -1,0 +1,4 @@
+{"code":"INTERN","name":"Arts & Sciences","courses":[
+{"id":"0217991","number":"496R","title":"Pathways XA Internship","credits":[0,1],"ger":"Experience and Application(*)","offered":["Fall","Spring","Summer"],"consent":true,"prerequisite":false},
+{"id":"0252511","number":"497R","title":"Pathways Internship","credits":[0,1],"ger":null,"offered":["Fall","Spring","Summer"],"consent":false,"prerequisite":false}
+]}

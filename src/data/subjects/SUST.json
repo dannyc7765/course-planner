@@ -1,0 +1,9 @@
+{"code":"SUST","name":"Sustainability","courses":[
+{"id":"0258042","number":"125","title":"The Science of Climate Change","credits":[3,3],"ger":"Natural Sciences(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0264981","number":"201","title":"Foundations of Sustainability","credits":[3,3],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0273411","number":"203","title":"Environmental Humanities","credits":[3,3],"ger":"Humanities and Arts(*)","offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0273421","number":"203W","title":"Environmental Humanities","credits":[4,4],"ger":"Humanities & Arts with CW(*)","offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0273091","number":"385","title":"Special Topics: Sustainability","credits":[1,3],"ger":null,"offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0273101","number":"385W","title":"Special Topics: Sustainability","credits":[1,4],"ger":"Continuing Comm.& Writing(*)","offered":["Irregular"],"consent":false,"prerequisite":false},
+{"id":"0264971","number":"391","title":"Capstone Research","credits":[3,3],"ger":null,"offered":["Spring"],"consent":true,"prerequisite":false}
+]}

@@ -2,10 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { politeClient, robotsAllow, USER_AGENT } from '../scripts/lib/polite.mjs';
-import { fetchCatalog, readCatalogPage } from '../scripts/lib/catalog.mjs';
+import { courseIds, fetchCatalog, readCatalogPage, readFacts } from '../scripts/lib/catalog.mjs';
 import { fetchAtlas, readTerms, termsToSearch } from '../scripts/lib/atlas.mjs';
 import { applyAtlas, applyCatalog } from '../scripts/lib/assemble.mjs';
 import { compareData } from '../scripts/lib/gate.mjs';
+import { applySlice, bySubject, compareSlice, readSlice, sliceOf, SLICES, toCourse } from '../scripts/lib/courses.mjs';
 
 const data = JSON.parse(readFileSync('src/data/courses.json', 'utf8'));
 const copy = () => structuredClone(data);
@@ -127,5 +128,70 @@ describe('publish or hold', () => {
     const catalog = { 'CS 253': { ...at(data, 'CS 253').catalog, title: 'Renamed', credits: 4 } };
     const after = at(applyCatalog(data, catalog), 'CS 253'), before = at(data, 'CS 253');
     expect(after).toMatchObject({ title: 'Renamed', credits: [4, 4], rule: before.rule, terms: before.terms });
+  });
+});
+
+describe('the all-subject catalog', () => {
+  const facts = (over = {}) => ({ 'Subject Code': 'FILM', 'Course Number': '101', 'Course Title': 'Film', Units: '3', 'Credit Hours Max': '3', 'Add Consent': 'No Special Consent Required', 'Course Typically Offered': 'FALLSPRING', Department: 'Film and Media', ...over });
+  const base = () => Array.from({ length: 140 }, (_, i) => ({ id: String(1000 + i), facts: facts({ 'Course Number': String(100 + i), ...(i % 2 ? { Prerequisites: '000123' } : {}) }) }));
+  const html = (f) => Object.entries(f).map(([k, v]) => `<h3 class="field-label">${k}</h3><div class="field-value">${v}</div>`).join('');
+
+  it('uses only page IDs from the sitemap, whatever host it names', () => {
+    expect(courseIds('<loc>https://other.example/courses/0012345</loc><loc>https://other.example/programs/9</loc><loc>https://other.example/courses/0012345</loc>')).toEqual(['0012345']);
+    expect(() => courseIds('<urlset></urlset>')).toThrow(/no course pages/);
+  });
+  it('drops the description, and an empty cross-listing block does not swallow the next field', () => {
+    const f = readFacts(html({ ...facts(), 'Course Description': 'Secret text' }) + '<h3 class="field-label">Cross Listed Courses</h3><div class="flex flex-wrap field-value"><!----></div><h3 class="field-label">Prerequisites</h3><div class="field-value">000123</div>', '1');
+    expect(JSON.stringify(f)).not.toContain('Secret');
+    expect(f.Prerequisites).toBe('000123');
+  });
+  it('keeps consent, prerequisites, credit ranges and seasons', () => {
+    expect(toCourse(facts({ Units: '1', 'Credit Hours Max': '4', Prerequisites: '000123', 'Add Consent': 'Department Consent Required', 'Course Typically Offered': 'IRR' }), '1'))
+      .toMatchObject({ credits: [1, 4], prerequisite: true, consent: true, offered: ['Irregular'] });
+    expect(toCourse(facts({ 'Add Consent': 'Instructor Consent Required' }), '1').consent).toBe(true);
+    expect(toCourse(facts(), '1')).toMatchObject({ prerequisite: false, consent: false });
+    expect(() => toCourse(facts({ 'Course Typically Offered': 'NEWCODE' }), '1')).toThrow(/unknown usual semester/);
+  });
+  it('covers every page exactly once a week', () => {
+    const stored = JSON.parse(readFileSync('src/data/index.json', 'utf8')).subjects.reduce((n, s) => n + s.numbers.length, 0);
+    const counts = Array(SLICES).fill(0);
+    base().forEach((p) => counts[sliceOf(p.id)]++);
+    expect(counts).toEqual(Array(7).fill(20));
+    expect(stored).toBeGreaterThan(0);
+  });
+  it('reads only tonight’s seventh, skips pages known to be gone, and picks up new ones', async () => {
+    const all = base(), asked = [], extra = '1140', gone = '1147', slice = sliceOf(extra);
+    const client = politeClient({ delay: 0, fetch: async (url) => { const id = url.split('/').pop(); asked.push(id); return reply(html(all.find((p) => p.id === id)?.facts ?? facts({ 'Course Number': '999' }))); } });
+    const pages = await readSlice(client, bySubject(all), [gone], [extra, gone].map((i) => `<loc>https://x/courses/${i}</loc>`).join(''), slice);
+    expect(asked).toHaveLength(21);
+    expect(asked).toContain(extra);
+    expect(asked).not.toContain(gone);
+    expect(pages.every((p) => sliceOf(p.id) === slice)).toBe(true);
+  });
+  it('stops the nightly check at a missing page, and never retries', async () => {
+    let sent = 0;
+    const client = politeClient({ delay: 0, fetch: async () => { sent++; return reply('gone', 404); } });
+    await expect(readSlice(client, bySubject(base()), [], '<loc>https://x/courses/1000</loc>', sliceOf('1000'))).rejects.toThrow(/404/);
+    expect(sent).toBe(1);
+  });
+  it('a plain 404 is allowed only when asked for, and never for a block', async () => {
+    const ask = (status, headers) => politeClient({ delay: 0, fetch: async () => reply('x', status, headers) }).text('https://x.test/1', { missingOk: true });
+    await expect(ask(404)).resolves.toBeNull();
+    await expect(ask(404, { 'x-amzn-waf-action': 'challenge' })).rejects.toThrow(/Stopped/);
+    await expect(ask(403)).rejects.toThrow(/Stopped/);
+  });
+  const night = (edit) => { const all = base(), before = bySubject(all), pages = all.filter((p) => sliceOf(p.id) === 0).map((p) => structuredClone(p)); edit(pages); return compareSlice(before, applySlice(before, pages), pages); };
+  it('publishes an unchanged slice and holds one changed prerequisite or consent flag', () => {
+    expect(night(() => {})).toMatchObject({ changed: [], reasons: [] });
+    expect(night((p) => { p[0].facts.Prerequisites = p[0].facts.Prerequisites ? undefined : '000999'; }).rules).toHaveLength(1);
+    expect(night((p) => { p[0].facts['Add Consent'] = 'Department Consent Required'; }).reasons).toHaveLength(1);
+  });
+  it('measures the 5% limit against the pages read tonight', () => {
+    const rename = (n) => (p) => p.slice(0, n).forEach((x) => { x.facts['Course Title'] += '!'; });
+    expect(night(rename(1)).reasons).toEqual([]); // 1 of 20 is exactly 5%
+    expect(night(rename(2)).reasons).toHaveLength(1);
+  });
+  it('holds when a course is new', () => {
+    expect(night((p) => p.push({ id: '1141', facts: facts({ 'Course Number': '555' }) })).rules).toEqual(['1141']);
   });
 });

@@ -1,0 +1,15 @@
+{"code":"ARAB","name":"Middle Eastern & South Asian Studies","courses":[
+{"id":"0042021","number":"101","title":"Elementary Arabic I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0042041","number":"102","title":"Elementary Arabic II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0042081","number":"201","title":"Intermediate Arabic I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0042101","number":"202","title":"Intermediate Arabic II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":true},
+{"id":"0042141","number":"301","title":"Advanced Arabic I","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0234981","number":"302","title":"Advanced Arabic II","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0234991","number":"401","title":"Advanced - Plus Arabic","credits":[3,3],"ger":"Intercultural Communication(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0219701","number":"401W","title":"Advanced - Plus Arabic","credits":[4,4],"ger":"Intercult.Comm. w. CW(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0235001","number":"402","title":"Advanced - Plus Arabic II","credits":[3,3],"ger":"Intercult.Comm.with ETHN(*)","offered":[],"consent":false,"prerequisite":false},
+{"id":"0220831","number":"402W","title":"Advanced - Plus Arabic II","credits":[4,4],"ger":"Intercult.Comm. w. CW/ETHN(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0042221","number":"410R","title":"Advanced Language and Culture","credits":[3,3],"ger":null,"offered":["Spring"],"consent":true,"prerequisite":false},
+{"id":"0232951","number":"425R","title":"Arabic Dialectology","credits":[3,3],"ger":null,"offered":[],"consent":false,"prerequisite":false},
+{"id":"0042241","number":"497R","title":"Supervised Reading In Arabic","credits":[1,12],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false}
+]}

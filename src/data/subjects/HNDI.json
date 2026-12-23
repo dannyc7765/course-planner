@@ -1,0 +1,13 @@
+{"code":"HNDI","name":"Middle Eastern & South Asian Studies","courses":[
+{"id":"0069851","number":"101","title":"Elementary Hindi I","credits":[5,5],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0069871","number":"102","title":"Elementary Hindi II","credits":[5,5],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0069891","number":"201","title":"Intermediate Hindi I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0069911","number":"202","title":"Intermediate Hindi II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0069921","number":"301","title":"Advanced Hindi: Indian Diaspora Cinema","credits":[3,3],"ger":"Intercult.Comm.with ETHN(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0272061","number":"301W","title":"Advanced Hindi: Indian Diaspora Cinema","credits":[4,4],"ger":"Intercult.Comm. w. CW/ETHN(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0207341","number":"302","title":"Advanced Hindi II","credits":[3,3],"ger":"Intercult.Comm.with ETHN(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0273291","number":"302W","title":"Advanced Hindi II","credits":[4,4],"ger":"Intercult.Comm. w. CW/ETHN(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0217291","number":"410R","title":"Advanced Language and Culture","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0266701","number":"410RW","title":"Advanced Language and Culture","credits":[4,4],"ger":"Intercult.Comm. w. CW(*)","offered":["Fall","Spring"],"consent":false,"prerequisite":false},
+{"id":"0207321","number":"497R","title":"Directed Study","credits":[1,12],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false}
+]}

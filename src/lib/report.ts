@@ -10,14 +10,21 @@ export function sayPrerequisite(code: string): string {
   return c.rule ? sayRule(c.rule) : 'None listed';
 }
 
-/** A prefilled GitHub issue. It takes only a course code, so a student's own courses can never end up in it. */
-export function reportLink(code: string): string {
+/** What is shown for a course outside CS and Math, where only the catalog facts are known. */
+export interface About { shown: string; source: string; read: string }
+
+function aboutTracked(code: string): About {
   const c = courseOf(code);
+  return { shown: sayPrerequisite(code), source: c.source ? `${c.source.name}, ${c.source.url}` : 'None. This course is only named in another course’s rule.', read: c.checked };
+}
+
+/** A prefilled GitHub issue. It takes only facts about one course, so a student's own courses can never end up in it. */
+export function reportLink(code: string, about = aboutTracked(code)): string {
   const body = [
     `**Course:** ${sayCode(code)}`,
-    `**Prerequisites shown on the site:** ${sayPrerequisite(code)}`,
-    `**Source:** ${c.source ? `${c.source.name}, ${c.source.url}` : 'None. This course is only named in another course’s rule.'}`,
-    `**Read on:** ${c.checked}`,
+    `**Prerequisites shown on the site:** ${about.shown}`,
+    `**Source:** ${about.source}`,
+    `**Read on:** ${about.read}`,
     '',
     '**What Emory’s page says instead:**',
     '',

@@ -1,0 +1,4 @@
+{"code":"YDD","name":"German Studies","courses":[
+{"id":"0101701","number":"101","title":"Elementary Yiddish I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0101711","number":"102","title":"Elementary Yiddish II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false}
+]}

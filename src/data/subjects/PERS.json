@@ -1,0 +1,10 @@
+{"code":"PERS","name":"Middle Eastern & South Asian Studies","courses":[
+{"id":"0083851","number":"101","title":"Elementary Persian I","credits":[5,5],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0083861","number":"102","title":"Elementary Persian II","credits":[5,5],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0083871","number":"201","title":"Intermediate Persian I","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0083881","number":"202","title":"Intermediate Persian II","credits":[4,4],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0207281","number":"301","title":"Advanced Persian I","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Fall"],"consent":false,"prerequisite":false},
+{"id":"0233971","number":"302","title":"Advanced Persian II","credits":[3,3],"ger":"Intercultural Communication(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0207302","number":"302W","title":"Advanced Persian II","credits":[4,4],"ger":"Intercult.Comm. w. CW(*)","offered":["Spring"],"consent":false,"prerequisite":false},
+{"id":"0207291","number":"497R","title":"Directed Study","credits":[1,12],"ger":null,"offered":["Fall","Spring"],"consent":false,"prerequisite":false}
+]}

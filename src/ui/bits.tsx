@@ -1,5 +1,5 @@
 import { courses, type Course } from '../lib/catalog';
-import { reportLink } from '../lib/report';
+import { reportLink, type About } from '../lib/report';
 import type { Rule } from '../lib/rule';
 import { sayCode } from '../lib/say';
 
@@ -25,6 +25,6 @@ export function SourceLinks({ c }: { c: Course }) {
   return <p className="dim">{c.source && <><a href={c.source.url} target="_blank" rel="noreferrer">{c.source.name}</a>{c.catalog && c.catalog.url !== c.source.url && <>, <a href={c.catalog.url} target="_blank" rel="noreferrer">Catalog</a></>}, </>}read {c.checked}</p>;
 }
 
-export function ReportLink({ code }: { code: string }) {
-  return <p className="dim no-print"><a href={reportLink(code)} target="_blank" rel="noreferrer">Report a wrong prerequisite<span className="sr"> for {sayCode(code)}</span></a> (public, on GitHub)</p>;
+export function ReportLink({ code, about }: { code: string; about?: About }) {
+  return <p className="dim no-print"><a href={reportLink(code, about)} target="_blank" rel="noreferrer">Report a wrong prerequisite<span className="sr"> for {sayCode(code)}</span></a> (public, on GitHub)</p>;
 }
