@@ -149,6 +149,50 @@ test('counts one visit and one plan, with no cookies and no course data', async 
   expect(await context.cookies()).toEqual([]);
 });
 
+test('labels a course as listed only when Atlas lists it for the chosen semester', async ({ page }) => {
+  await page.goto('/#done=CS-170.CS-171.MATH-111.CS-253.CS-224.MATH-221.CS-326');
+  const row = (code: string) => next(page).locator('.rows > li').filter({ has: page.getByText(code, { exact: true }) });
+  await page.locator('.semester select').selectOption('Spring 2027');
+  await expect(row('CS 424')).toContainText('Listed for Spring 2027.');
+  await expect(row('CS 456')).not.toContainText('Listed for');
+  await expect(row('CS 424').getByRole('link')).toHaveAttribute('href', 'https://atlas.emory.edu/?keyword=CS%20424&srcdb=5271');
+  await page.getByLabel('Only courses listed for Spring 2027').check();
+  await expect(row('CS 456')).toHaveCount(0);
+  await page.locator('.semester select').selectOption('Fall 2026');
+  await expect(row('CS 456')).toContainText('Listed for Fall 2026.');
+});
+
+test('plans can use summers', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Start in').selectOption('Summer 2027');
+  await page.getByLabel('Use summers').check();
+  await page.getByRole('button', { name: 'Draft my plan' }).click();
+  await expect(page.locator('.terms > li').first()).toContainText('Summer 2027');
+  await expect(page.locator('.verdict')).toContainText('Every prerequisite is met in order.');
+  await page.getByLabel('Move CS 253', { exact: true }).selectOption('0');
+  await expect(page.locator('[data-course="CS 253"]')).toContainText('No official record of a summer offering.');
+});
+
+test('says when the data was last checked', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(/^Last checked [A-Z][a-z]+ \d+, 20\d\d/)).toBeVisible();
+});
+
+test('the owner can keep a browser out of the count', async ({ page }) => {
+  const sent: string[] = [];
+  page.on('request', (r) => { if (r.url().includes(':4999')) sent.push(r.url()); });
+  await page.goto('/?count=off#done=CS-170');
+  await expect(page.getByText('This browser is not counted.')).toBeAttached();
+  await expect(page).toHaveURL(/4173\/#done=CS-170$/); // the choice never travels in a shared link
+  await page.goto('about:blank');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Draft my plan' }).click();
+  await expect(page.locator('.terms')).toBeVisible();
+  expect(sent).toEqual([]);
+  await page.goto('/?count=on');
+  await expect.poll(() => sent.length).toBe(1);
+});
+
 const STATES: Record<string, (page: Page) => Promise<void>> = {
   'empty page': async (page) => { await page.goto('/'); },
   'course details open': async (page) => { await page.goto(MID); await node(page, 'CS 350').click(); },

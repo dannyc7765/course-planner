@@ -30,7 +30,7 @@ const run = (cwd, file) => new Promise((resolve) => {
 async function test(name, edit) {
   const dir = `${ROOT}/${name}`;
   await mkdir(dir, { recursive: true });
-  await Promise.all(['src/lib', 'src/data', 'tests', 'vitest.config.ts', 'tsconfig.json', 'package.json'].map((f) => cp(f, `${dir}/${f}`, { recursive: true })));
+  await Promise.all(['src/lib', 'src/data', 'tests/planner.test.ts', 'tests/bruteforce.test.ts', 'vitest.config.ts', 'tsconfig.json', 'package.json'].map((f) => cp(f, `${dir}/${f}`, { recursive: true })));
   if (edit) await edit(dir);
   const [unit, brute] = await Promise.all([run(dir, 'tests/planner.test.ts'), run(dir, 'tests/bruteforce.test.ts')]);
   // A suite that could not even start must not be mistaken for a caught bug.

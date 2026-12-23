@@ -20,6 +20,7 @@ await Promise.all([
   shot('board-light', { hash: MID, act: (p) => p.getByRole('button', { name: /^CS 350,/ }).click() }),
   shot('board-dark', { hash: 'done=CS-170.CS-171.MATH-111.CS-253', dark: true }),
   shot('empty', {}),
+  shot('semester', { hash: MID, act: async (p) => { await p.locator('#next').evaluate((e) => e.scrollIntoView({ behavior: 'instant' })); } }),
   shot('lists', { hash: MID, clip: '#next' }),
   shot('path', { hash: MID, clip: '#path' }),
   shot('plan', { hash: 'done=CS-170.MATH-111', act: draft, clip: '#plan' }),

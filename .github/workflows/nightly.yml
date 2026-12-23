@@ -1,0 +1,110 @@
+name: Nightly data check
+on:
+  schedule:
+    - cron: '23 8 * * *' # 3:23 or 4:23 in Atlanta
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: Change ID from a review issue, to publish exactly those changes
+        default: ''
+  # Lets a pull request prove the check works from GitHub's servers. It never publishes from there.
+  pull_request:
+    paths: ['scripts/nightly.mjs', 'scripts/lib/**', '.github/workflows/nightly.yml']
+permissions:
+  contents: read
+concurrency:
+  group: nightly-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      decision: ${{ steps.check.outputs.decision }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: check
+        run: node scripts/nightly.mjs --accept "$ACCEPT"
+        env:
+          ACCEPT: ${{ inputs.accept }}
+          ATLAS_ACCESS: ${{ vars.ATLAS_ACCESS }}
+      - uses: actions/upload-artifact@v4
+        with: { name: course-data, path: src/data, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: data-review, path: reports/data-review.md, retention-days: 90 }
+
+  # Every normal check runs against the new data. The site is published only if all of them pass.
+  verify-and-publish:
+    needs: check
+    if: needs.check.outputs.decision == 'publish' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/ci.yml
+    with: { publish-data: true }
+
+  record:
+    needs: verify-and-publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: repo }
+      - uses: actions/download-artifact@v4
+        with: { name: course-data, path: new }
+      - name: Save changed data on main, and the check date on its own branch
+        run: |
+          cd repo
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp ../new/courses.json src/data/courses.json
+          if ! git diff --quiet -- src/data/courses.json; then
+            cp ../new/status.json src/data/status.json
+            git commit -qam 'Update course data from the nightly check'
+            git push origin HEAD:main
+          fi
+          # A single, replaced commit, so daily dates do not fill the history.
+          git checkout -q --orphan data-status
+          git rm -rfq . && cp ../new/status.json status.json && git add status.json
+          git commit -qm 'Last successful data check'
+          git push -f origin data-status
+
+  review:
+    needs: [check, verify-and-publish, record]
+    if: always() && github.event_name != 'pull_request' && (needs.check.outputs.decision == 'hold' || contains(needs.*.result, 'failure'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HELD: ${{ needs.check.outputs.decision == 'hold' }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - if: env.HELD == 'true'
+        uses: actions/download-artifact@v4
+        with: { name: data-review }
+      - name: Open one issue, or add to it only when something is new
+        run: |
+          if [ "$HELD" = true ]; then
+            label=data-review; title='Course data changed: review before publishing'
+          else
+            label=nightly-failed; title='The nightly data check failed'
+            printf 'The nightly check or its tests failed, so nothing new was recorded as checked.\n' > data-review.md
+          fi
+          gh label create "$label" --force --color F2A900 --description 'Opened by the nightly data check'
+          open=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          id=$(grep -oE 'Change ID: `[0-9a-f]{12}`' data-review.md || true)
+          printf '\n[Workflow run](%s)\n' "$RUN" >> data-review.md
+          if [ -z "$open" ]; then
+            gh issue create --title "$title" --label "$label" --body-file data-review.md
+          elif [ -n "$id" ] && ! gh issue view "$open" --json body,comments --jq '.body, .comments[].body' | grep -qF "$id"; then
+            gh issue comment "$open" --body-file data-review.md
+          fi
